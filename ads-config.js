@@ -1,9 +1,9 @@
 // Configure your real Web Ad Network IDs here (GitHub Pages: push update to apply live).
 // Leave unused fields empty ("") until your account/zone ID is ready.
 window.JARVIS_WEB_ADS = {
-  apkVersion: "6.2.2",
-  apkSize: "3.7 MB",
-  apkUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.2.2/Jarvis-v6.2.2.apk",
+  apkVersion: "6.3.0",
+  apkSize: "14 MB",
+  apkUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.3.0/Jarvis-v6.3.0.apk",
   itchUrl: "https://ik7800239-ui.itch.io/jarvis-ai",
   downloadCountdownSec: 5,
 
