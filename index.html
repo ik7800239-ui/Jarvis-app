@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JARVIS AI — CineForge 3D (Built by Israil)</title>
+<style>
+  :root {
+    --bg: #050814;
+    --surface: #0e162b;
+    --border: rgba(148, 163, 184, 0.16);
+    --cyan: #22d3ee;
+    --violet: #a855f7;
+    --emerald: #10b981;
+    --txt: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at 50% -10%, #11214a 0%, var(--bg) 60%);
+    color: var(--txt); line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
+  nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 42px; flex-wrap: wrap; gap: 12px; }
+  .logo { font-weight: 800; font-size: 18px; letter-spacing: 0.5px; color: #f8fafc; text-decoration: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 14px; font-weight: 600; }
+  .nav-links a:hover { color: var(--cyan); }
+  .hero { text-align: center; padding: 26px 12px 44px; }
+  .pill {
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid rgba(34, 211, 238, 0.35); background: rgba(34, 211, 238, 0.1);
+    color: #67e8f9; font-size: 12px; font-weight: 700; margin-bottom: 18px;
+  }
+  h1 {
+    font-size: clamp(30px, 6vw, 52px); line-height: 1.12; margin: 0 0 16px;
+    background: linear-gradient(90deg, #f8fafc, #38bdf8, #c084fc);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p { max-width: 640px; margin: 0 auto 26px; color: var(--muted); font-size: 16.5px; }
+  .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    padding: 13px 24px; border-radius: 14px; font-weight: 800; font-size: 14.5px;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary { background: linear-gradient(135deg, #06b6d4, #2563eb); color: #fff; }
+  .btn-secondary { background: var(--surface); border: 1px solid var(--border); color: #e2e8f0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
+  .card {
+    background: linear-gradient(160deg, rgba(16, 25, 48, 0.96), rgba(9, 14, 29, 0.96));
+    border: 1px solid var(--border); border-radius: 20px; padding: 20px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 16.5px; color: #f8fafc; }
+  .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  footer {
+    margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-size: 13px; color: var(--muted);
+  }
+  footer a { color: #67e8f9; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="/">⚡ JARVIS AI</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="https://github.com/ik7800239-ui/Jarvis-app/releases" target="_blank" rel="noopener">GitHub Releases</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="pill">v6.2 • Android AI Assistant + OpenGL 3D Video Studio • Built by Israil</div>
+    <h1>Meet JARVIS AI &amp; CineForge 3D</h1>
+    <p>
+      Voice-first Android AI assistant with a sleek Floating Arc-Reactor Orb, live voice &amp; camera vision calling,
+      hardware-accelerated CineForge 3D MP4 creation, and full private Bring-Your-Own-Key security.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://ik7800239-ui.itch.io/jarvis-ai" target="_blank" rel="noopener">📱 Get APK on itch.io</a>
+      <a class="btn btn-secondary" href="https://github.com/ik7800239-ui/Jarvis-app/releases" target="_blank" rel="noopener">🐙 GitHub Releases</a>
+      <a class="btn btn-secondary" href="./privacy.html">🛡️ Privacy Policy</a>
+    </div>
+  </section>
+
+  <section id="features" class="grid">
+    <div class="card">
+      <h3>◉ Hero &amp; Floating Arc Orb</h3>
+      <p>Clean modern English interface. Minimizing or pressing Back drops cleanly to a responsive floating orb for instant one-tap voice control.</p>
+    </div>
+    <div class="card">
+      <h3>✦ CineForge 3D Studio</h3>
+      <p>Hardware OpenGL ES surface rendering with 3D camera parallax, neural voiceovers, stock media previews, and fast MP4 exports.</p>
+    </div>
+    <div class="card">
+      <h3>🎙️ Live Voice &amp; Video Call</h3>
+      <p>Real-time conversational calling with front/rear camera vision support, custom voices, and seamless reconnection.</p>
+    </div>
+    <div class="card">
+      <h3>🛡️ Bring Your Own Keys &amp; Bank Shield</h3>
+      <p>Zero shared developer secrets bundled in the APK. Your personal AI keys stay local, and Banking Shield pauses accessibility automatically in payment apps.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 JARVIS AI — CineForge 3D • Created &amp; Developed by <b>Israil</b></span>
+    <span><a href="./privacy.html">Privacy Policy</a> • Package: <code>com.example.jarvis</code></span>
+  </footer>
+</div>
+</body>
+</html>
