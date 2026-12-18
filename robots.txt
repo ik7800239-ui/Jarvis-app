@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ik7800239-ui.github.io/Jarvis-app/sitemap.xml
