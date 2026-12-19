@@ -9,6 +9,7 @@
 <meta name="author" content="Israil" />
 <meta name="robots" content="index, follow" />
 <meta name="google-site-verification" content="Yr5_zByb80ZWHNuobl4Gfm6ZEJefAj1vbb5_ppQxZ0c" />
+<meta name="google-adsense-account" content="ca-pub-3655810715323809" />
 <link rel="canonical" href="https://ik7800239-ui.github.io/Jarvis-app/" />
 
 <!-- Open Graph -->
@@ -32,6 +33,7 @@
   "operatingSystem": "Android 8.0+",
   "applicationCategory": "UtilitiesApplication",
   "softwareVersion": "6.3.0",
+  "fileSize": "13.6 MB",
   "url": "https://ik7800239-ui.github.io/Jarvis-app/",
   "downloadUrl": "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.3.0/Jarvis-v6.3.0.apk",
   "installUrl": "https://ik7800239-ui.itch.io/jarvis-ai",
@@ -67,20 +69,26 @@
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     background:
-      radial-gradient(900px 520px at 50% -80px, rgba(34, 211, 238, 0.16), transparent 65%),
-      radial-gradient(640px 420px at 85% 22%, rgba(168, 85, 247, 0.12), transparent 65%),
+      radial-gradient(950px 560px at 50% -90px, rgba(34, 211, 238, 0.18), transparent 65%),
+      radial-gradient(640px 440px at 88% 20%, rgba(168, 85, 247, 0.14), transparent 65%),
+      radial-gradient(520px 380px at 12% 72%, rgba(37, 99, 235, 0.12), transparent 68%),
+      linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px),
       var(--bg);
+    background-size: auto, auto, auto, 42px 42px, 42px 42px, auto;
     color: var(--txt);
     line-height: 1.6;
     overflow-x: hidden;
   }
-  .wrap { max-width: 1020px; margin: 0 auto; padding: 22px 18px 64px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 18px 88px; }
 
   nav {
+    position: sticky; top: 12px; z-index: 60;
     display: flex; justify-content: space-between; align-items: center;
     padding: 10px 16px; border-radius: 16px;
-    background: rgba(8, 13, 28, 0.72); border: 1px solid rgba(148, 163, 184, 0.14);
-    backdrop-filter: blur(12px); margin-bottom: 34px; flex-wrap: wrap; gap: 10px;
+    background: rgba(8, 13, 28, 0.82); border: 1px solid rgba(56, 189, 248, 0.22);
+    box-shadow: 0 12px 32px rgba(2, 6, 18, 0.55);
+    backdrop-filter: blur(14px); margin-bottom: 30px; flex-wrap: wrap; gap: 10px;
   }
   .logo {
     font-weight: 800; font-size: 16px; letter-spacing: 0.7px; color: #f8fafc;
@@ -176,13 +184,101 @@
   .ad-slot-wrap.visible { display: block; }
   .ad-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #64748b; margin-bottom: 6px; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 16px; margin-top: 28px; }
   .card {
     background: linear-gradient(160deg, rgba(16, 25, 48, 0.94), rgba(8, 13, 27, 0.94));
     border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 20px; padding: 20px;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px); border-color: rgba(34, 211, 238, 0.42);
+    box-shadow: 0 14px 36px rgba(6, 182, 212, 0.12);
   }
   .card h2, .card h3 { margin: 0 0 8px; font-size: 16.5px; color: #f8fafc; }
   .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .section-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    flex-wrap: wrap; gap: 10px; margin: 46px 0 14px;
+  }
+  .section-head h2 { margin: 0; font-size: 23px; }
+  .section-sub { color: var(--muted); font-size: 13.5px; margin: 0; }
+
+  .orb-caption {
+    max-width: 520px; margin: -6px auto 18px; padding: 7px 14px;
+    border-radius: 12px; font-size: 12.5px; color: #cffafe;
+    background: rgba(6, 18, 38, 0.56); border: 1px solid rgba(34, 211, 238, 0.22);
+    backdrop-filter: blur(10px);
+  }
+
+  .changelog-box {
+    margin-top: 28px; padding: 22px; border-radius: 22px;
+    background: linear-gradient(155deg, rgba(11, 22, 46, 0.92), rgba(7, 12, 26, 0.95));
+    border: 1px solid rgba(56, 189, 248, 0.26);
+  }
+  .changelog-list {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px; margin-top: 12px; list-style: none; padding: 0;
+  }
+  .changelog-list li {
+    background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 14px; padding: 12px 14px; font-size: 13px; color: #cbd5e1;
+  }
+  .changelog-list b { color: #67e8f9; display: block; margin-bottom: 3px; }
+
+  /* Community Comments & Star Reviews */
+  .comments-section { margin-top: 46px; }
+  .comments-grid { display: grid; grid-template-columns: 1.05fr 1.25fr; gap: 18px; align-items: start; }
+  @media (max-width: 780px) { .comments-grid { grid-template-columns: 1fr; } }
+  .comment-form-card, .comments-feed-card {
+    background: linear-gradient(160deg, rgba(14, 22, 44, 0.95), rgba(7, 11, 24, 0.96));
+    border: 1px solid rgba(56, 189, 248, 0.22); border-radius: 20px; padding: 20px;
+  }
+  .star-picker { display: inline-flex; gap: 6px; margin: 6px 0 12px; }
+  .star-btn {
+    background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148, 163, 184, 0.24);
+    color: #64748b; border-radius: 10px; width: 36px; height: 34px;
+    font-size: 17px; cursor: pointer; transition: all .15s ease;
+  }
+  .star-btn.on { color: #fbbf24; border-color: rgba(251, 191, 36, 0.55); background: rgba(251, 191, 36, 0.12); }
+  .field-lbl { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 5px; }
+  .field-in {
+    width: 100%; background: rgba(4, 8, 20, 0.9); color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 12px;
+    padding: 10px 12px; font: inherit; font-size: 13.5px; margin-bottom: 12px;
+  }
+  .field-in:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.16); }
+  .form-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .form-status {
+    margin-top: 10px; padding: 9px 12px; border-radius: 10px; font-size: 12.5px; display: none;
+    background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #a7f3d0;
+  }
+  .form-status.err { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.38); color: #fecaca; }
+  .form-status.show { display: block; }
+  .comment-item {
+    padding: 13px 14px; border-radius: 14px; margin-bottom: 10px;
+    background: rgba(5, 10, 24, 0.78); border: 1px solid rgba(148, 163, 184, 0.15);
+  }
+  .comment-item:last-child { margin-bottom: 0; }
+  .comment-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .comment-author { font-weight: 800; font-size: 13.5px; color: #e2e8f0; }
+  .comment-stars { color: #fbbf24; font-size: 13px; letter-spacing: 1px; }
+  .comment-date { font-size: 11.5px; color: #64748b; }
+  .comment-body { font-size: 13px; color: #cbd5e1; white-space: pre-wrap; word-break: break-word; }
+
+  /* Sticky Bottom Anchor Ad Slot (only visible if anchor ad slot is configured) */
+  .anchor-ad-wrap {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 80;
+    background: rgba(4, 9, 22, 0.94); border-top: 1px solid rgba(56, 189, 248, 0.28);
+    padding: 6px 38px 6px 12px; text-align: center; display: none;
+    backdrop-filter: blur(10px);
+  }
+  .anchor-ad-wrap.visible { display: block; }
+  .anchor-ad-close {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    background: rgba(148, 163, 184, 0.18); border: none; color: #cbd5e1;
+    width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-weight: 800;
+  }
+
   .faq { margin-top: 42px; }
   .faq h2 { font-size: 22px; margin-bottom: 14px; }
 
@@ -232,8 +328,10 @@
     <a class="logo" href="./"><span class="logo-dot"></span> JARVIS AI</a>
     <div class="nav-links">
       <a href="#features">Features</a>
+      <a href="#whats-new">v6.3.0</a>
+      <a href="#comments">Comments</a>
       <a href="#faq">FAQ</a>
-      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./privacy.html">Privacy</a>
       <a href="https://ik7800239-ui.itch.io/jarvis-ai" target="_blank" rel="noopener">itch.io</a>
       <a href="https://github.com/ik7800239-ui/Jarvis-app/releases" target="_blank" rel="noopener">Releases</a>
     </div>
@@ -255,6 +353,8 @@
         <button class="mode-chip" data-mode="RENDER">🎬 CineForge 3D</button>
       </div>
 
+      <div class="orb-caption" id="orbCaption">💬 "Hey Jarvis" offline ONNX wake-word &amp; transparent live captions ready.</div>
+
       <h1>JARVIS AI &amp; CineForge 3D</h1>
       <p>
         Created by <strong>Israil</strong> — a voice-first Android AI assistant with a Floating Arc-Reactor Orb,
@@ -270,9 +370,10 @@
       </div>
 
       <div class="meta-strip">
-        <span>Android 8.0+</span>
-        <span id="lblApkSize">Size: ~3.7 MB</span>
-        <span>Signed APK • Built by Israil</span>
+        <span>Android 8.0+ (arm64-v8a)</span>
+        <span id="lblApkSize">Size: 13.6 MB</span>
+        <span id="lblReleaseMeta">Signed APK • Built by Israil</span>
+        <a href="#comments" id="lblRatingBadge" style="text-decoration:none;color:#fde68a;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.28);padding:4px 10px;border-radius:8px;">★ Community Reviews</a>
       </div>
 
       <div id="webAdBannerSlot" class="ad-slot-wrap">
@@ -284,7 +385,11 @@
     <section id="features" class="grid">
       <article class="card">
         <h3>◉ Floating Arc-Reactor Orb</h3>
-        <p>Pressing Back or minimizing drops cleanly to a single glowing Floating Orb for instant one-tap voice control anywhere on Android.</p>
+        <p>Clean transparent floating orb with live scrolling captions and one-tap voice activation anywhere on Android.</p>
+      </article>
+      <article class="card">
+        <h3>⚡ Offline "Hey Jarvis" Wake Word</h3>
+        <p>Powered by OpenWakeWord ONNX neural inference directly on device so background listening stays instant and private.</p>
       </article>
       <article class="card">
         <h3>✦ CineForge 3D Studio</h3>
@@ -292,12 +397,87 @@
       </article>
       <article class="card">
         <h3>🎙️ Live Voice &amp; Camera Call</h3>
-        <p>Real-time conversational voice calling with front and rear camera vision support, custom voice selection, and smooth reconnect.</p>
+        <p>Real-time conversational calling triggered only on explicit command, with front/rear vision and human-like Bhai persona.</p>
+      </article>
+      <article class="card">
+        <h3>🧠 Eternal Memory v2</h3>
+        <p>Persistent structured preferences, facts, and conversation recall synced locally across sessions so Jarvis stays consistent.</p>
       </article>
       <article class="card">
         <h3>🛡️ BYOK &amp; Banking Shield</h3>
-        <p>Zero developer keys bundled in the APK. Personal Gemini, Groq, and media keys stay local, and Banking Shield pauses accessibility inside payment apps.</p>
+        <p>Zero developer keys bundled in the APK. Personal Gemini, Groq, and media keys stay local with automatic Banking Shield protection.</p>
       </article>
+    </section>
+
+    <section id="whats-new" class="changelog-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <h2 style="margin:0;font-size:20px">🚀 What's New in <span id="lblChangelogVer">v6.3.0</span></h2>
+        <span style="font-size:12px;color:#67e8f9;font-weight:700">Verified Signed Release APK</span>
+      </div>
+      <ul class="changelog-list">
+        <li><b>On-Device OpenWakeWord</b>Uses bundled <code>hey_jarvis_v0.1.onnx</code> + ONNX Runtime for offline wake detection.</li>
+        <li><b>Transparent Live Overlay</b>Gemini-Live style floating orb with real-time on-screen speech captions.</li>
+        <li><b>Call Trigger Guardrail</b>Voice calls launch only when you explicitly ask — never during unrelated speech.</li>
+        <li><b>Fast Local Actions</b>Instant parallel intent routing + Eternal Memory v2 recall across restarts.</li>
+      </ul>
+    </section>
+
+    <div id="midAdSlotWrap" class="ad-slot-wrap">
+      <div class="ad-tag">Sponsored Ad</div>
+      <div id="midAdSlotInner"></div>
+    </div>
+
+    <section id="comments" class="comments-section">
+      <div class="section-head">
+        <div>
+          <h2>💬 Community Comments &amp; Reviews</h2>
+          <p class="section-sub">Real user feedback &amp; bug reports synced live with <a href="https://github.com/ik7800239-ui/Jarvis-app/issues/1" target="_blank" rel="noopener" style="color:#67e8f9">GitHub Community Thread #1</a>.</p>
+        </div>
+        <div id="commentsSummary" class="pill" style="margin:0">Loading reviews…</div>
+      </div>
+
+      <div class="comments-grid">
+        <div class="comment-form-card">
+          <h3 style="margin:0 0 10px;font-size:17px">Write a Comment or Review</h3>
+          <form id="commentForm">
+            <label class="field-lbl" for="cName">Your Name (optional)</label>
+            <input class="field-in" id="cName" type="text" maxlength="48" placeholder="e.g., Aman / Android User" />
+
+            <span class="field-lbl">Your Rating</span>
+            <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Star rating">
+              <button type="button" class="star-btn on" data-star="1" aria-label="1 star">★</button>
+              <button type="button" class="star-btn on" data-star="2" aria-label="2 stars">★</button>
+              <button type="button" class="star-btn on" data-star="3" aria-label="3 stars">★</button>
+              <button type="button" class="star-btn on" data-star="4" aria-label="4 stars">★</button>
+              <button type="button" class="star-btn on" data-star="5" aria-label="5 stars">★</button>
+            </div>
+
+            <label class="field-lbl" for="cBody">Comment</label>
+            <textarea class="field-in" id="cBody" rows="4" maxlength="1000" required placeholder="Share how JARVIS AI runs on your phone, feature ideas, or feedback..."></textarea>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="submit" class="btn btn-primary" style="flex:1;justify-content:center;padding:11px 16px;font-size:13.5px">
+                ✉️ Submit Review
+              </button>
+              <a class="btn btn-secondary" href="https://github.com/ik7800239-ui/Jarvis-app/issues/1#issuecomment-new" target="_blank" rel="noopener" style="padding:11px 14px;font-size:13px">
+                💬 Reply on Thread #1
+              </a>
+            </div>
+            <div id="commentStatus" class="form-status"></div>
+            <p class="form-note">Spam-free moderation: Submitting opens a pre-filled public GitHub review (or posts directly if a relay endpoint is configured) and appears here right away.</p>
+          </form>
+        </div>
+
+        <div class="comments-feed-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <h3 style="margin:0;font-size:17px">Latest Reviews</h3>
+            <button type="button" id="btnRefreshComments" class="mode-chip" style="padding:4px 10px;font-size:11.5px">↻ Refresh</button>
+          </div>
+          <div id="commentsList">
+            <p style="color:#94a3b8;font-size:13px;margin:0">Fetching public comments…</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="faq" class="faq">
@@ -321,8 +501,13 @@
 
   <footer>
     <span>© 2026 JARVIS AI — CineForge 3D • Built by <b>Israil</b></span>
-    <span><a href="./privacy.html">Privacy Policy</a> • <a href="./sitemap.xml">Sitemap</a> • Package: <code>com.example.jarvis</code></span>
+    <span><a href="./privacy.html">Privacy Policy</a> • <a href="#comments">Comments</a> • <a href="./sitemap.xml">Sitemap</a> • Package: <code>com.example.jarvis</code></span>
   </footer>
+</div>
+
+<div id="anchorAdWrap" class="anchor-ad-wrap">
+  <div id="anchorAdInner"></div>
+  <button type="button" class="anchor-ad-close" onclick="document.getElementById('anchorAdWrap').style.display='none'" aria-label="Close ad">✕</button>
 </div>
 
 <!-- Ad-Supported APK Download Modal -->
@@ -357,9 +542,12 @@
   const cfg = window.JARVIS_WEB_ADS || {};
   const apkUrl = cfg.apkUrl || "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.3.0/Jarvis-v6.3.0.apk";
   const ver = cfg.apkVersion || "6.3.0";
+  const commentsRepo = cfg.commentsRepo || "ik7800239-ui/Jarvis-app";
+  const commentsIssueNumber = Number(cfg.commentsIssueNumber) || 1;
   document.getElementById("lblApkVer").textContent = "v" + ver;
-  document.getElementById("heroPill").textContent = "v" + ver + " • Android AI Companion & CineForge 3D Studio";
-  document.getElementById("lblApkSize").textContent = "Size: ~" + (cfg.apkSize || "3.7 MB");
+  document.getElementById("lblChangelogVer").textContent = "v" + ver;
+  document.getElementById("heroPill").textContent = "v" + ver + " • Offline OpenWakeWord ONNX & CineForge 3D";
+  document.getElementById("lblApkSize").textContent = "Size: " + (cfg.apkSize || "13.6 MB");
   document.getElementById("btnDirectApk").href = apkUrl;
   if (cfg.itchUrl) document.getElementById("btnItchMirror").href = cfg.itchUrl;
 
@@ -372,38 +560,74 @@
     document.head.appendChild(s);
   }
 
+  function injectAdsenseSlot(slotId, containerId, wrapId, format) {
+    const wrap = wrapId ? document.getElementById(wrapId) : null;
+    const box = document.getElementById(containerId);
+    if (!box || !cfg.adsenseClient || !slotId) return;
+    if (wrap) wrap.classList.add("visible");
+    const ins = document.createElement("ins");
+    ins.className = "adsbygoogle";
+    ins.style.display = "block";
+    ins.setAttribute("data-ad-client", cfg.adsenseClient);
+    ins.setAttribute("data-ad-slot", slotId);
+    ins.setAttribute("data-ad-format", format || "auto");
+    ins.setAttribute("data-full-width-responsive", "true");
+    box.innerHTML = "";
+    box.appendChild(ins);
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
+  }
+
   function initConfiguredWebAds() {
     if (webAdsInjected) return;
     webAdsInjected = true;
+    if (cfg.monetagMetaContent) {
+      const m = document.createElement("meta");
+      m.name = "monetag";
+      m.content = cfg.monetagMetaContent;
+      document.head.appendChild(m);
+    }
+    if (cfg.monetagMultitagSrc) loadExternalScript(cfg.monetagMultitagSrc);
+    if (cfg.monetagInPagePushSrc) loadExternalScript(cfg.monetagInPagePushSrc);
+    if (cfg.monetagVignetteSrc) loadExternalScript(cfg.monetagVignetteSrc);
+    if (cfg.pagePushScriptUrl) loadExternalScript(cfg.pagePushScriptUrl);
+    if (cfg.socialBarScriptUrl) loadExternalScript(cfg.socialBarScriptUrl);
+
     if (cfg.adsenseClient) {
       const s = document.createElement("script");
       s.async = true;
       s.crossOrigin = "anonymous";
       s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(cfg.adsenseClient);
       document.head.appendChild(s);
-      if (cfg.adsenseTopSlot) {
-        document.getElementById("webAdBannerSlot").classList.add("visible");
-        document.getElementById("webAdBannerInner").innerHTML =
-          `<ins class="adsbygoogle" style="display:block" data-ad-client="${cfg.adsenseClient}" data-ad-slot="${cfg.adsenseTopSlot}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-      }
-      if (cfg.adsenseModalSlot) {
-        document.getElementById("downloadModalAdSlot").innerHTML =
-          `<ins class="adsbygoogle" style="display:block" data-ad-client="${cfg.adsenseClient}" data-ad-slot="${cfg.adsenseModalSlot}" data-ad-format="rectangle" data-full-width-responsive="true"></ins>`;
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-      }
+      injectAdsenseSlot(cfg.adsenseTopSlot, "webAdBannerInner", "webAdBannerSlot", "auto");
+      injectAdsenseSlot(cfg.adsenseMidSlot, "midAdSlotInner", "midAdSlotWrap", "auto");
+      injectAdsenseSlot(cfg.adsenseModalSlot, "downloadModalAdSlot", null, "rectangle");
+      injectAdsenseSlot(cfg.adsenseAnchorSlot, "anchorAdInner", "anchorAdWrap", "horizontal");
     }
-    if (cfg.pagePushScriptUrl) loadExternalScript(cfg.pagePushScriptUrl);
-    if (cfg.socialBarScriptUrl) loadExternalScript(cfg.socialBarScriptUrl);
   }
   initConfiguredWebAds();
 
-  // Download Gate with countdown + clean Direct Link / Page Push hook
+  // Live GitHub Release metadata badge (real APK downloads if > 0)
+  fetch("https://api.github.com/repos/" + commentsRepo + "/releases/tags/v" + encodeURIComponent(ver))
+    .then(r => r.ok ? r.json() : null)
+    .then(rel => {
+      if (!rel || !Array.isArray(rel.assets)) return;
+      const apkAsset = rel.assets.find(a => /\.apk$/i.test(a.name || "")) || rel.assets[0];
+      if (!apkAsset) return;
+      const mb = (apkAsset.size / (1024 * 1024)).toFixed(1);
+      document.getElementById("lblApkSize").textContent = "Size: " + mb + " MB";
+      if (typeof apkAsset.download_count === "number" && apkAsset.download_count > 0) {
+        document.getElementById("lblReleaseMeta").textContent = apkAsset.download_count + " APK Downloads • Built by Israil";
+      }
+    })
+    .catch(() => {});
+
+  // Download Gate with countdown + clean Monetag / Direct Link hook
   let dlTimer = null;
   window.startAdSupportedDownload = function() {
     initConfiguredWebAds();
-    if (cfg.directLinkUrl) {
-      try { window.open(cfg.directLinkUrl, "_blank", "noopener,noreferrer"); } catch (e) {}
+    const dlDirect = cfg.monetagDirectLinkUrl || cfg.directLinkUrl;
+    if (dlDirect) {
+      try { window.open(dlDirect, "_blank", "noopener,noreferrer"); } catch (e) {}
     }
     const modal = document.getElementById("dlModal");
     const secEl = document.getElementById("dlSec");
@@ -448,18 +672,176 @@
   let orbMode = "IDLE";
   let pulseBoost = 0;
   const modeColors = {
-    IDLE:   { c1: "#22d3ee", c2: "#3b82f6", label: "ARC REACTOR • IDLE" },
-    VOICE:  { c1: "#38bdf8", c2: "#10b981", label: "LIVE VOICE • LISTENING" },
-    VISION: { c1: "#a855f7", c2: "#22d3ee", label: "CAMERA VISION • ACTIVE" },
-    RENDER: { c1: "#f59e0b", c2: "#ec4899", label: "CINEFORGE 3D • RENDER" }
+    IDLE:   { c1: "#22d3ee", c2: "#3b82f6", label: "ARC REACTOR • IDLE", cap: "💬 \"Hey Jarvis\" offline ONNX wake-word & transparent live captions ready." },
+    VOICE:  { c1: "#38bdf8", c2: "#10b981", label: "LIVE VOICE • LISTENING", cap: "🎙️ Bhai Persona active — low-latency natural voice responses & Eternal Memory." },
+    VISION: { c1: "#a855f7", c2: "#22d3ee", label: "CAMERA VISION • ACTIVE", cap: "👁️ Live Camera Call — triggered only when you explicitly ask Jarvis to call." },
+    RENDER: { c1: "#f59e0b", c2: "#ec4899", label: "CINEFORGE 3D • RENDER", cap: "🎬 OpenGL ES 3D Studio — parallax scenes, neural voiceover & MP4 export." }
   };
-  document.querySelectorAll(".mode-chip").forEach(btn => {
+  document.querySelectorAll(".mode-chip[data-mode]").forEach(btn => {
     btn.addEventListener("click", () => {
       orbMode = btn.dataset.mode || "IDLE";
       pulseBoost = 1;
-      document.querySelectorAll(".mode-chip").forEach(b => b.classList.toggle("active", b === btn));
-      document.getElementById("orbModeLabel").textContent = (modeColors[orbMode] || modeColors.IDLE).label;
+      document.querySelectorAll(".mode-chip[data-mode]").forEach(b => b.classList.toggle("active", b === btn));
+      const info = modeColors[orbMode] || modeColors.IDLE;
+      document.getElementById("orbModeLabel").textContent = info.label;
+      document.getElementById("orbCaption").textContent = info.cap;
     });
+  });
+
+  // Real GitHub Issues-backed Community Comments & Star Reviews
+  let selectedStars = 5;
+  const starButtons = Array.from(document.querySelectorAll(".star-btn[data-star]"));
+  function paintStars(val) {
+    selectedStars = val;
+    starButtons.forEach(b => b.classList.toggle("on", Number(b.dataset.star) <= val));
+  }
+  starButtons.forEach(btn => btn.addEventListener("click", () => paintStars(Number(btn.dataset.star) || 5)));
+
+  function parseReviewEntry(rawBody, fallbackAuthor, createdAt) {
+    const text = String(rawBody || "").trim();
+    let stars = null;
+    let author = fallbackAuthor || "Community User";
+    let clean = text;
+    const rateMatch = text.match(/Rating:\s*[★☆]{0,5}\s*\(?([1-5])\/5\)?/i) || text.match(/Rating:\s*([1-5])\s*\/\s*5/i);
+    if (rateMatch) stars = Number(rateMatch[1]);
+    const nameMatch = text.match(/Reviewer:\s*(.+)/i);
+    if (nameMatch && nameMatch[1].trim()) author = nameMatch[1].trim().slice(0, 48);
+    clean = clean
+      .replace(/^Rating:.*$/gim, "")
+      .replace(/^Reviewer:.*$/gim, "")
+      .trim();
+    return {
+      author,
+      stars,
+      body: clean || "(Rated " + (stars || 5) + "/5)",
+      date: createdAt ? new Date(createdAt).toLocaleDateString() : ""
+    };
+  }
+
+  function renderComments(entries, noteText) {
+    const listEl = document.getElementById("commentsList");
+    const sumEl = document.getElementById("commentsSummary");
+    const badgeEl = document.getElementById("lblRatingBadge");
+    listEl.innerHTML = "";
+    const rated = entries.filter(e => typeof e.stars === "number" && e.stars >= 1 && e.stars <= 5);
+    const avg = rated.length ? (rated.reduce((s, e) => s + e.stars, 0) / rated.length).toFixed(1) : null;
+    sumEl.textContent = entries.length
+      ? (entries.length + " Review" + (entries.length === 1 ? "" : "s") + (avg ? " • " + avg + " ★" : ""))
+      : "0 Reviews yet — be the first!";
+    badgeEl.textContent = avg
+      ? ("★ " + avg + " (" + entries.length + " Reviews)")
+      : ("💬 " + entries.length + " Comments");
+
+    if (!entries.length) {
+      const p = document.createElement("p");
+      p.style.cssText = "color:#94a3b8;font-size:13px;margin:0";
+      p.textContent = noteText || "No comments yet. Use the form on the left to post the first real review!";
+      listEl.appendChild(p);
+      return;
+    }
+
+    entries.slice(0, 20).forEach(item => {
+      const card = document.createElement("article");
+      card.className = "comment-item";
+      const top = document.createElement("div");
+      top.className = "comment-top";
+
+      const left = document.createElement("span");
+      left.className = "comment-author";
+      left.textContent = item.author;
+      top.appendChild(left);
+
+      const right = document.createElement("span");
+      right.style.cssText = "display:inline-flex;align-items:center;gap:8px";
+      if (item.stars) {
+        const st = document.createElement("span");
+        st.className = "comment-stars";
+        st.textContent = "★".repeat(item.stars) + "☆".repeat(5 - item.stars);
+        right.appendChild(st);
+      }
+      if (item.date) {
+        const dt = document.createElement("span");
+        dt.className = "comment-date";
+        dt.textContent = item.date;
+        right.appendChild(dt);
+      }
+      top.appendChild(right);
+
+      const body = document.createElement("div");
+      body.className = "comment-body";
+      body.textContent = item.body;
+
+      card.appendChild(top);
+      card.appendChild(body);
+      listEl.appendChild(card);
+    });
+  }
+
+  async function loadPublicComments() {
+    const sumEl = document.getElementById("commentsSummary");
+    sumEl.textContent = "Syncing reviews…";
+    try {
+      const [cRes, iRes] = await Promise.all([
+        fetch("https://api.github.com/repos/" + commentsRepo + "/issues/" + commentsIssueNumber + "/comments?per_page=30"),
+        fetch("https://api.github.com/repos/" + commentsRepo + "/issues?labels=review&state=open&per_page=30")
+      ]);
+      if (!cRes.ok && !iRes.ok) throw new Error("GitHub API status " + cRes.status);
+      const threadComments = cRes.ok ? await cRes.json() : [];
+      const reviewIssues = iRes.ok ? await iRes.json() : [];
+      const merged = [];
+      if (Array.isArray(threadComments)) {
+        threadComments.forEach(c => {
+          merged.push({ ts: new Date(c.created_at).getTime(), ...parseReviewEntry(c.body, c.user && c.user.login, c.created_at) });
+        });
+      }
+      if (Array.isArray(reviewIssues)) {
+        reviewIssues.forEach(iss => {
+          if (iss.number === commentsIssueNumber) return;
+          merged.push({ ts: new Date(iss.created_at).getTime(), ...parseReviewEntry(iss.body, iss.user && iss.user.login, iss.created_at) });
+        });
+      }
+      merged.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      renderComments(merged);
+    } catch (err) {
+      renderComments([], "Unable to load live comments right now (" + err.message + "). Open Thread #1 on GitHub to view or reply.");
+    }
+  }
+  loadPublicComments();
+  document.getElementById("btnRefreshComments").addEventListener("click", loadPublicComments);
+
+  document.getElementById("commentForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = (document.getElementById("cName").value || "").trim() || "Android User";
+    const body = (document.getElementById("cBody").value || "").trim();
+    const statusEl = document.getElementById("commentStatus");
+    if (!body) return;
+    statusEl.className = "form-status show";
+
+    if (cfg.commentsApiUrl) {
+      statusEl.textContent = "Posting your comment…";
+      try {
+        const res = await fetch(cfg.commentsApiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, stars: selectedStars, body, repo: commentsRepo, issueNumber: commentsIssueNumber })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        document.getElementById("cBody").value = "";
+        statusEl.textContent = "✓ Review posted! Refreshing public list…";
+        loadPublicComments();
+      } catch (err) {
+        statusEl.className = "form-status err show";
+        statusEl.textContent = "Post failed (" + err.message + "). Use Thread #1 button next to Submit.";
+      }
+      return;
+    }
+
+    const starsText = "★".repeat(selectedStars) + "☆".repeat(5 - selectedStars) + " (" + selectedStars + "/5)";
+    const title = encodeURIComponent("Review (" + selectedStars + "/5★) by " + name);
+    const formatted = "Rating: " + starsText + "\nReviewer: " + name + "\n\n" + body;
+    const reviewUrl = "https://github.com/" + commentsRepo + "/issues/new?labels=review&title=" + title + "&body=" + encodeURIComponent(formatted);
+    window.open(reviewUrl, "_blank", "noopener,noreferrer");
+    statusEl.textContent = "✓ Opened pre-filled GitHub Review composer — click 'Submit new issue' there, then tap ↻ Refresh.";
   });
   document.getElementById("orbStage").addEventListener("click", () => { pulseBoost = 1.2; });
 
