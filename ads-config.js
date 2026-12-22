@@ -1,9 +1,22 @@
-// Configure your real Web Ad Network IDs & Comment Settings here (GitHub Pages: push update to apply live).
-// Leave unused ad fields empty ("") until your Monetag Zone / AdSense Slot ID is ready.
+// Web Ad Network IDs, Release Artifacts & Comment Settings for JARVIS AI + JarvisOS Suite.
+// Both GitHub Pages and Vercel read this file dynamically (also synced by Android apps for Sponsor Fallback).
 window.JARVIS_WEB_ADS = {
-  apkVersion: "6.3.0",
+  // Flagship 1: JARVIS AI (Voice Companion, Arc-Reactor Orb, Screen Automation, CineForge 3D)
+  apkVersion: "6.4.0",
   apkSize: "13.6 MB",
-  apkUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.3.0/Jarvis-v6.3.0.apk",
+  apkUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.4.0/Jarvis-v6.4.0.apk",
+
+  // Flagship 2: JarvisOS (Starry Night Mobile AI IDE, 333+ Providers, Terminal, AGY OAuth)
+  jarvisOsVersion: "7.7.0",
+  jarvisOsSize: "4.5 MB",
+  jarvisOsApkUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.4.0/JarvisOS-v7.7.0.apk",
+
+  // Desktop: JarvisOS Linux .deb (Core 2 Duo / 2GB RAM safe PyQt5 + PTY)
+  linuxDebVersion: "1.1.0",
+  linuxDebSize: "197 KB",
+  linuxDebUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.4.0/jarvis-os_1.1.0_all.deb",
+
+  releaseTag: "v6.4.0",
   itchUrl: "https://ik7800239-ui.itch.io/jarvis-ai",
   downloadCountdownSec: 5,
 
@@ -13,20 +26,21 @@ window.JARVIS_WEB_ADS = {
   commentsApiUrl: "",
 
   // Option A: Monetag Web Ads (https://publishers.monetag.com)
+  // Paste your Monetag verification meta content & Zone script URLs below whenever ready:
   monetagMetaContent: "",
   monetagMultitagSrc: "",
   monetagInPagePushSrc: "",
   monetagVignetteSrc: "",
   monetagDirectLinkUrl: "",
 
-  // Option B: Google AdSense (account ca-pub-3655810715323809; set adsenseClient + slot IDs once approved)
-  adsenseClient: "",
+  // Option B: Google AdSense Auto Ads + Display Units
+  adsenseClient: "ca-pub-3655810715323809",
   adsenseTopSlot: "",
   adsenseMidSlot: "",
   adsenseModalSlot: "",
   adsenseAnchorSlot: "",
 
-  // Option C: Legacy / Alternative Ad Network Hooks (PropellerAds, Adsterra, etc.)
+  // Option C: Alternative Ad Network Hooks (PropellerAds, Adsterra, etc.)
   pagePushScriptUrl: "",
   socialBarScriptUrl: "",
   directLinkUrl: ""
