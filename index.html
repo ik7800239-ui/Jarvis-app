@@ -9,6 +9,7 @@
 <meta name="author" content="Israil" />
 <meta name="robots" content="index, follow" />
 <meta name="google-site-verification" content="Yr5_zByb80ZWHNuobl4Gfm6ZEJefAj1vbb5_ppQxZ0c" />
+<meta name="google-site-verification" content="PorehqCRg5NrBsVYUgPfuvt_CvtC6CRhT_uTnqxITfI" />
 <meta name="google-adsense-account" content="ca-pub-3655810715323809" />
 <link rel="canonical" href="https://ik7800239-ui.github.io/Jarvis-app/" />
 
@@ -388,6 +389,7 @@
         <span id="lblApkSize">JARVIS AI: 13.6 MB</span>
         <span id="lblOsSize">JarvisOS: 4.5 MB</span>
         <span id="lblReleaseMeta">Signed APKs • Built by Israil</span>
+        <span id="adHudBadge" style="color:#6ee7b7;border-color:rgba(16,185,129,0.28);background:rgba(16,185,129,0.1)">Ads: Monetag Family-Safe</span>
         <a href="#comments" id="lblRatingBadge" style="text-decoration:none;color:#fde68a;border-color:rgba(251,191,36,0.28);background:rgba(251,191,36,0.1)">★ Community Reviews</a>
       </div>
 
@@ -660,12 +662,93 @@
   if (cfg.itchUrl) document.getElementById("btnItchMirror").href = cfg.itchUrl;
 
   let webAdsInjected = false;
-  function loadExternalScript(src) {
-    if (!src) return;
+  let adZoneRotateIdx = 0;
+  let directLinkRotateIdx = 0;
+  let lastClickAdMs = 0;
+  let clickAdsBound = false;
+  const BLOCKED_AD_ZONES = new Set(["12474053", "323260", "322500"]);
+
+  function isSafeWebAdConfig() {
+    return cfg.familySafeOnly !== false && cfg.allowPopunders !== true;
+  }
+
+  function isSafeAdZone(z, src) {
+    const zs = String(z || "").trim();
+    const ss = String(src || "").trim();
+    if (!zs || !/^\d+$/.test(zs) || BLOCKED_AD_ZONES.has(zs)) return false;
+    if (!ss.startsWith("https://") || /popunder|onclick/i.test(ss)) return false;
+    return true;
+  }
+
+  function getMonetagZoneEntries() {
+    const defaultInPage = String(cfg.monetagInPagePushSrc || "https://nap5k.com/tag.min.js").trim();
+    const defaultVig = String(cfg.monetagVignetteSrc || "https://n6wxm.com/vignette.min.js").trim();
+    const raw = [];
+    if (cfg.monetagVignetteZoneId) raw.push({ zoneId: cfg.monetagVignetteZoneId, src: defaultVig });
+    if (cfg.monetagInPageZoneId) raw.push({ zoneId: cfg.monetagInPageZoneId, src: defaultInPage });
+    if (Array.isArray(cfg.monetagExtraZones)) {
+      cfg.monetagExtraZones.forEach(item => {
+        if (item && typeof item === "object") {
+          raw.push({ zoneId: item.zoneId, src: item.src || defaultInPage });
+        } else if (item) {
+          raw.push({ zoneId: item, src: defaultInPage });
+        }
+      });
+    }
+    const seen = new Set();
+    const out = [];
+    raw.forEach(item => {
+      const z = String(item.zoneId || "").trim();
+      const s = String(item.src || "").trim();
+      if (isSafeAdZone(z, s) && !seen.has(z)) {
+        seen.add(z);
+        out.push({ zoneId: z, src: s });
+      }
+    });
+    return out;
+  }
+
+  function loadExternalScript(src, zoneId, isDynamicRotate) {
+    if (!src || !isSafeWebAdConfig() || /popunder|onclick/i.test(src)) return false;
+    if (isDynamicRotate) {
+      document.querySelectorAll("script[data-click-ad-zone]").forEach(el => el.remove());
+    }
     const s = document.createElement("script");
     s.src = src;
     s.async = true;
-    document.head.appendChild(s);
+    s.setAttribute("data-cfasync", "false");
+    if (zoneId) s.dataset.zone = String(zoneId);
+    s.dataset.jarvisAdScript = "1";
+    if (isDynamicRotate && zoneId) s.dataset.clickAdZone = String(zoneId);
+    (document.body || document.head || document.documentElement).appendChild(s);
+    return true;
+  }
+
+  function pickCleanDirectLink() {
+    if (!isSafeWebAdConfig()) return "";
+    const pool = Array.isArray(cfg.monetagDirectLinkUrls) && cfg.monetagDirectLinkUrls.length
+      ? cfg.monetagDirectLinkUrls
+      : [cfg.monetagDirectLinkUrl, cfg.directLinkUrl];
+    const cleanPool = pool
+      .map(u => String(u || "").trim())
+      .filter(u => u.startsWith("https://") && !/popunder|onclick/i.test(u));
+    if (!cleanPool.length) return "";
+    const chosen = cleanPool[directLinkRotateIdx % cleanPool.length];
+    directLinkRotateIdx += 1;
+    return chosen;
+  }
+
+  function triggerInteractiveMonetagZone() {
+    if (!isSafeWebAdConfig() || cfg.triggerOnButtonClick === false) return;
+    const now = Date.now();
+    const cooldown = Math.max(250, Number(cfg.buttonCooldownMs) || 350);
+    if (now - lastClickAdMs < cooldown) return;
+    const entries = getMonetagZoneEntries();
+    if (!entries.length) return;
+    lastClickAdMs = now;
+    const entry = entries[adZoneRotateIdx % entries.length];
+    adZoneRotateIdx += 1;
+    loadExternalScript(entry.src, entry.zoneId, true);
   }
 
   function injectAdsenseSlot(slotId, containerId, wrapId, format) {
@@ -688,17 +771,43 @@
   function initConfiguredWebAds() {
     if (webAdsInjected) return;
     webAdsInjected = true;
+    if (!isSafeWebAdConfig()) return;
+
     if (cfg.monetagMetaContent) {
       const m = document.createElement("meta");
       m.name = "monetag";
       m.content = cfg.monetagMetaContent;
       document.head.appendChild(m);
     }
-    if (cfg.monetagMultitagSrc) loadExternalScript(cfg.monetagMultitagSrc);
-    if (cfg.monetagInPagePushSrc) loadExternalScript(cfg.monetagInPagePushSrc);
-    if (cfg.monetagVignetteSrc) loadExternalScript(cfg.monetagVignetteSrc);
-    if (cfg.pagePushScriptUrl) loadExternalScript(cfg.pagePushScriptUrl);
-    if (cfg.socialBarScriptUrl) loadExternalScript(cfg.socialBarScriptUrl);
+
+    if (cfg.monetagPushSw && cfg.monetagPushSwZoneId && "serviceWorker" in navigator) {
+      navigator.serviceWorker.register(cfg.monetagPushSw).catch(() => {});
+    }
+
+    const zones = getMonetagZoneEntries();
+    zones.forEach(entry => loadExternalScript(entry.src, entry.zoneId, false));
+
+    const badge = document.getElementById("adHudBadge");
+    if (badge) {
+      badge.textContent = zones.length
+        ? ("Monetag: " + zones.length + " Clean Zones Live")
+        : "AdSense + Sponsor Ready";
+    }
+
+    if (cfg.monetagMultitagSrc) loadExternalScript(cfg.monetagMultitagSrc, "", false);
+    if (cfg.pagePushScriptUrl) loadExternalScript(cfg.pagePushScriptUrl, "", false);
+    if (cfg.socialBarScriptUrl) loadExternalScript(cfg.socialBarScriptUrl, "", false);
+
+    if (!clickAdsBound) {
+      clickAdsBound = true;
+      document.addEventListener("click", (ev) => {
+        const el = ev.target;
+        if (!(el instanceof Element)) return;
+        if (el.closest("[data-monetag], [class*='monetag'], [id*='monetag']")) return;
+        if (!el.closest("button, a.btn, .mode-chip")) return;
+        triggerInteractiveMonetagZone();
+      }, false);
+    }
 
     if (cfg.adsenseClient) {
       const s = document.createElement("script");
@@ -741,8 +850,9 @@
   let dlTimer = null;
   window.startAdSupportedDownload = function(key) {
     initConfiguredWebAds();
+    triggerInteractiveMonetagZone();
     const item = targets[key] || targets.jarvis_ai;
-    const dlDirect = cfg.monetagDirectLinkUrl || cfg.directLinkUrl;
+    const dlDirect = pickCleanDirectLink() || cfg.monetagDirectLinkUrl || cfg.directLinkUrl;
     if (dlDirect) {
       try { window.open(dlDirect, "_blank", "noopener,noreferrer"); } catch (e) {}
     }

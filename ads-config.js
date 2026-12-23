@@ -1,37 +1,54 @@
-// Web Ad Network IDs, Release Artifacts & Comment Settings for JARVIS AI + JarvisOS Suite.
-// Both GitHub Pages and Vercel read this file dynamically (also synced by Android apps for Sponsor Fallback).
+/**
+ * JARVIS AI & JarvisOS Web Ads Configuration
+ * Clean Family-Safe Monetag Zones + Google AdSense (No 18+, No Popunders)
+ * Also parsed dynamically by JARVIS AI & JarvisOS Android LevelPlayAdsManager for Sponsor Fallback.
+ */
 window.JARVIS_WEB_ADS = {
-  // Flagship 1: JARVIS AI (Voice Companion, Arc-Reactor Orb, Screen Automation, CineForge 3D)
+  // App & Release Metadata (Dual-App Portal + Linux .deb)
   apkVersion: "6.4.0",
   apkSize: "13.6 MB",
   apkUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.4.0/Jarvis-v6.4.0.apk",
-
-  // Flagship 2: JarvisOS (Starry Night Mobile AI IDE, 333+ Providers, Terminal, AGY OAuth)
   jarvisOsVersion: "7.7.0",
   jarvisOsSize: "4.5 MB",
   jarvisOsApkUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.4.0/JarvisOS-v7.7.0.apk",
-
-  // Desktop: JarvisOS Linux .deb (Core 2 Duo / 2GB RAM safe PyQt5 + PTY)
   linuxDebVersion: "1.1.0",
   linuxDebSize: "197 KB",
   linuxDebUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.4.0/jarvis-os_1.1.0_all.deb",
-
-  releaseTag: "v6.4.0",
   itchUrl: "https://ik7800239-ui.itch.io/jarvis-ai",
-  downloadCountdownSec: 5,
-
-  // Public Community Comments & Star-Reviews (GitHub Issues-backed)
+  releaseTag: "v6.4.0",
   commentsRepo: "ik7800239-ui/Jarvis-app",
   commentsIssueNumber: 1,
-  commentsApiUrl: "",
+  downloadCountdownSec: 5,
 
-  // Option A: Monetag Web Ads (https://publishers.monetag.com)
-  // Paste your Monetag verification meta content & Zone script URLs below whenever ready:
+  // Safety Policy
+  familySafeOnly: true,
+  allowPopunders: false,
+  blockedCategories: ["adult_18_plus", "dating", "gambling", "popunder"],
+  triggerOnButtonClick: true,
+  buttonCooldownMs: 350,
+
+  // Option A: Monetag Family-Safe Web Ads (Sites 3623133 / 3630717)
   monetagMetaContent: "",
+  monetagSiteId: "3623133",
+  monetagTargetSiteId: "3630717",
+  monetagVignetteZoneId: "12497793",
+  monetagVignetteSrc: "https://n6wxm.com/vignette.min.js",
+  monetagInPageZoneId: "12524999",
+  monetagInPagePushSrc: "https://nap5k.com/tag.min.js",
+  monetagPushSwZoneId: "12524999",
+  monetagPushSw: "./sw.js",
   monetagMultitagSrc: "",
-  monetagInPagePushSrc: "",
-  monetagVignetteSrc: "",
-  monetagDirectLinkUrl: "",
+  monetagDirectLinkUrl: "https://uplcm.com/4/12492518",
+  monetagDirectLinkUrls: [
+    "https://uplcm.com/4/12492518",
+    "https://uplcm.com/4/12492690"
+  ],
+  monetagExtraZones: [
+    { zoneId: "12525001", src: "https://nap5k.com/tag.min.js" },
+    { zoneId: "12506055", src: "https://nap5k.com/tag.min.js" },
+    { zoneId: "12506058", src: "https://nap5k.com/tag.min.js" },
+    { zoneId: "12497795", src: "https://n6wxm.com/vignette.min.js" }
+  ],
 
   // Option B: Google AdSense Auto Ads + Display Units
   adsenseClient: "ca-pub-3655810715323809",
@@ -40,8 +57,8 @@ window.JARVIS_WEB_ADS = {
   adsenseModalSlot: "",
   adsenseAnchorSlot: "",
 
-  // Option C: Alternative Ad Network Hooks (PropellerAds, Adsterra, etc.)
+  // Option C: Alternative Clean Direct Fallback Hook
   pagePushScriptUrl: "",
   socialBarScriptUrl: "",
-  directLinkUrl: ""
+  directLinkUrl: "https://uplcm.com/4/12492690"
 };
