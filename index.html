@@ -447,14 +447,14 @@
       <article class="dl-card">
         <div>
           <div class="dl-top">
-            <span class="ver-tag em" id="cardVerDeb">Linux .deb v1.1.1</span>
-            <span class="dl-meta">jarvis-os_1.1.1_all.deb</span>
+            <span class="ver-tag em" id="cardVerDeb">Linux .deb v1.2.0</span>
+            <span class="dl-meta">jarvis-os_1.2.0_all.deb</span>
           </div>
           <h3>JarvisOS Desktop — Low-RAM Linux</h3>
-          <p>Lightweight PyQt5 + PTY desktop companion tuned specifically for low-RAM PCs (Core 2 Duo / 2GB RAM). Shares SQLite Zero-Amnesia memory &amp; Termux brain sync.</p>
+          <p>Exact 1:1 Starry Night JarvisOS desktop clone tuned specifically for low-RAM PCs (Core 2 Duo / 2GB RAM). Includes all 333+ providers, Antigravity OAuth &amp; limits, PTY terminal, IDE, MCPs &amp; Floating Orb.</p>
         </div>
         <div>
-          <div class="dl-meta" id="metaDebPkg" style="margin-bottom:10px">Debian/Ubuntu .deb • ~200 KB • sudo apt install ./jarvis-os_1.1.1_all.deb</div>
+          <div class="dl-meta" id="metaDebPkg" style="margin-bottom:10px">Debian/Ubuntu .deb • 253 KB • sudo apt install ./jarvis-os_1.2.0_all.deb</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn btn-secondary" style="flex:1;justify-content:center;border-color:rgba(16,185,129,0.4);color:#a7f3d0" onclick="startAdSupportedDownload('linux_deb')">
               Download .deb
@@ -511,7 +511,7 @@
         <li><b>Hybrid High-Fill Monetization</b>LevelPlay Banner + Interstitial + Rewarded + Native + Monetag Direct Sponsor fallback across web &amp; APKs.</li>
         <li><b>Smart URL, YouTube &amp; Clip Cloning (Both Apps)</b>Drop any YouTube link, website, short clip, or file — extracts transcripts, hex palettes, headings &amp; keyframes automatically.</li>
         <li><b>Always-Listening Floating Orb + Inline Permissions</b>Orb stays hands-free continuous while visible (zero green-dot idle) + one-tap missing permission chips upfront.</li>
-        <li><b>Linux .deb v1.1.1 Companion</b>Built-in superpowers/OpenMontage skills &amp; smart link/file comprehension on low-RAM Linux PCs.</li>
+        <li><b>Linux .deb v1.2.0 (1:1 Starry Night Desktop Parity)</b>Full Starry Night UI, 333+ providers, Antigravity OAuth, PTY terminal, IDE, MCPs &amp; Monetag Hybrid Sponsor Boosts on Core 2 Duo / 2GB RAM Linux PCs.</li>
       </ul>
     </section>
 
@@ -671,10 +671,10 @@
     },
     linux_deb: {
       title: "Preparing JarvisOS Linux .deb",
-      file: "jarvis-os_" + (cfg.linuxDebVersion || "1.1.1") + "_all.deb",
-      url: cfg.linuxDebUrl || ("https://github.com/" + commentsRepo + "/releases/download/" + releaseTag + "/jarvis-os_1.1.1_all.deb"),
-      ver: cfg.linuxDebVersion || "1.1.1",
-      size: cfg.linuxDebSize || "200 KB",
+      file: "jarvis-os_" + (cfg.linuxDebVersion || "1.2.0") + "_all.deb",
+      url: cfg.linuxDebUrl || ("https://github.com/" + commentsRepo + "/releases/download/" + releaseTag + "/jarvis-os_1.2.0_all.deb"),
+      ver: cfg.linuxDebVersion || "1.2.0",
+      size: cfg.linuxDebSize || "253 KB",
       partnerTitle: "Lightweight PyQt5 + PTY Desktop",
       partnerSub: "Optimized for low-RAM Linux PCs (2GB RAM safe)."
     }
@@ -795,7 +795,7 @@
   };
 
   window.copyDebInstallCmd = function() {
-    const cmd = "sudo apt install ./jarvis-os_" + (cfg.linuxDebVersion || "1.1.1") + "_all.deb";
+    const cmd = "sudo apt install ./jarvis-os_" + (cfg.linuxDebVersion || "1.2.0") + "_all.deb";
     try { navigator.clipboard && navigator.clipboard.writeText(cmd); } catch (e) {}
     const btn = document.getElementById("btnCopyDebCmd");
     if (btn) {
