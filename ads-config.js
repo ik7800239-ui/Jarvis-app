@@ -5,27 +5,30 @@
  */
 window.JARVIS_WEB_ADS = {
   // App & Release Metadata (Dual-App Portal + Linux .deb)
-  apkVersion: "6.5.0",
+  apkVersion: "6.6.0",
   apkSize: "13.7 MB",
-  apkUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.5.0/Jarvis-v6.5.0.apk",
-  jarvisOsVersion: "7.7.1",
+  apkUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.6.0/Jarvis-v6.6.0.apk",
+  jarvisOsVersion: "7.8.0",
   jarvisOsSize: "4.5 MB",
-  jarvisOsApkUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.5.0/JarvisOS-v7.7.1.apk",
+  jarvisOsApkUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.6.0/JarvisOS-v7.8.0.apk",
   linuxDebVersion: "1.1.1",
   linuxDebSize: "200 KB",
-  linuxDebUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.5.0/jarvis-os_1.1.1_all.deb",
+  linuxDebUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.6.0/jarvis-os_1.1.1_all.deb",
   itchUrl: "https://ik7800239-ui.itch.io/jarvis-ai",
-  releaseTag: "v6.5.0",
+  releaseTag: "v6.6.0",
   commentsRepo: "ik7800239-ui/Jarvis-app",
   commentsIssueNumber: 1,
   downloadCountdownSec: 5,
 
-  // Safety Policy
+  // Safety Policy (Strictly Family-Safe, Zero 18+, Zero Popunders)
   familySafeOnly: true,
   allowPopunders: false,
   blockedCategories: ["adult_18_plus", "dating", "gambling", "popunder"],
   triggerOnButtonClick: true,
+  directLinkOnAction: true,
   buttonCooldownMs: 350,
+  directLinkCooldownMs: 2800,
+  autoRotateIntervalMs: 8500,
 
   // Option A: Monetag Family-Safe Web Ads (Sites 3623133 / 3630717)
   monetagMetaContent: "",
