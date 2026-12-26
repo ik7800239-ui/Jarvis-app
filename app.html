@@ -997,6 +997,61 @@
     }
   };
 
+  function autoActivateWebCapabilities(text) {
+    const low = String(text || "").toLowerCase();
+    const activated = [];
+    const kws = [
+      { id: "monetag", trig: ["monetag", "ad", "ads", "monetization", "vignette", "banner"] },
+      { id: "canva", trig: ["canva", "thumbnail", "poster", "design"] },
+      { id: "github", trig: ["github", "git", "repo", "commit", "branch"] },
+      { id: "vercel", trig: ["vercel", "deploy", "hosting"] },
+      { id: "cloudflare", trig: ["cloudflare", "worker", "r2"] },
+      { id: "supabase", trig: ["supabase", "postgres", "database", "auth"] },
+      { id: "fal_video", trig: ["fal", "kling", "wan", "veo", "video"] },
+      { id: "elevenlabs", trig: ["elevenlabs", "voiceover", "dubbing", "tts"] },
+      { id: "figma", trig: ["figma", "wireframe", "mockup"] },
+      { id: "notion", trig: ["notion", "wiki", "docs"] },
+      { id: "stripe", trig: ["stripe", "payment", "checkout"] },
+      { id: "linear", trig: ["linear", "sprint", "issue"] }
+    ];
+    state.snap.mcp_states = state.snap.mcp_states || [];
+    for (const rule of kws) {
+      if (rule.trig.some(t => new RegExp("\\b" + t + "\\b", "i").test(low))) {
+        const base = CURATED_MCPS.find(c => c.id === rule.id);
+        if (!base) continue;
+        const idx = state.snap.mcp_states.findIndex(m => m.id === rule.id);
+        if (idx >= 0) {
+          if (!state.snap.mcp_states[idx].enabled) {
+            state.snap.mcp_states[idx].enabled = true;
+            activated.push(base.name);
+          }
+        } else {
+          state.snap.mcp_states.push({ ...base, transport: "http", enabled: true, token: "", custom: false });
+          activated.push(base.name);
+        }
+      }
+    }
+    state.snap.skills = state.snap.skills || [];
+    const packMap = [
+      { id: "pack_openmontage", trig: /openmontage|montage|reel|short|video|edit/i },
+      { id: "pack_monetag", trig: /monetag|ads|vignette|banner|push/i },
+      { id: "pack_ecc", trig: /ecc|tdd|security|audit|test|architect/i },
+      { id: "pack_openclaw", trig: /openclaw|automation|browser|scrape/i },
+      { id: "pack_anthropic_plugins", trig: /plugin|claude|playbook/i },
+      { id: "pack_mattpocock", trig: /typescript|vitest|refactor/i }
+    ];
+    for (const pr of packMap) {
+      if (pr.trig.test(low)) {
+        const pk = FEATURED_REPOS.find(f => f.id === pr.id);
+        if (pk && !state.snap.skills.some(s => (s.name || "").toLowerCase() === pk.name.toLowerCase())) {
+          state.snap.skills.unshift({ id: pk.id, name: pk.name, description: pk.desc, instructions: pk.inst, enabled: 1, updated_at: Date.now() / 1000 });
+          activated.push(pk.name);
+        }
+      }
+    }
+    return activated;
+  }
+
   window.sendChatMessage = async function() {
     const inp = document.getElementById("chatInput");
     const txt = inp.value.trim();
@@ -1009,6 +1064,7 @@
     inp.value = "";
     const now = Date.now() / 1000;
     const savedKeys = autoIngestPastedKeys(txt);
+    const autoCaps = autoActivateWebCapabilities(txt);
     if (th.messages.length === 0) th.title = txt.slice(0, 42);
     th.messages.push({
       id: "m_" + Date.now() + "_u",
@@ -1033,6 +1089,9 @@
         };
       } else {
         rep = await callWebAi(th.messages);
+        if (autoCaps.length) {
+          rep.content = "⚡ *Auto-Activated:* `" + autoCaps.join("`, `") + "`\n\n" + rep.content;
+        }
       }
       th.messages.push({
         id: "m_" + Date.now() + "_a",
