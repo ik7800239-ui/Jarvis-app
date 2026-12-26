@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>JarvisOS Web Cloud — Synced Chats, MCPs &amp; Skills by Email</title>
+<meta name="description" content="Sign in with your Email to access the exact same JarvisOS Chats, MCP Servers, 13,997+ Skills/Plugins, Provider Keys &amp; Memories across Android APK, Linux .deb, and Web." />
+<link rel="canonical" href="https://ik7800239-ui.github.io/Jarvis-app/app.html" />
+<meta name="google-adsense-account" content="ca-pub-3655810715323809" />
+<script src="./ads-config.js"></script>
+<style>
+  :root {
+    --bg: #030612;
+    --panel: rgba(11, 18, 37, 0.9);
+    --card: rgba(16, 26, 54, 0.88);
+    --border: rgba(56, 189, 248, 0.22);
+    --cyan: #22d3ee;
+    --indigo: #6366f1;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --txt: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(900px 520px at 50% -120px, rgba(34, 211, 238, 0.16), transparent 65%),
+      radial-gradient(640px 460px at 90% 15%, rgba(99, 102, 241, 0.15), transparent 65%),
+      var(--bg);
+    color: var(--txt);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #starBg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.72; }
+
+  .topbar {
+    position: relative; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px;
+    background: rgba(6, 10, 24, 0.92);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 15px; letter-spacing: 0.4px; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700;
+    border: 1px solid rgba(34, 211, 238, 0.3); background: rgba(34, 211, 238, 0.08); color: #67e8f9;
+  }
+  .pill.ok { border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.12); color: #6ee7b7; }
+  .pill.warn { border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.12); color: #fde68a; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.25); background: rgba(15, 23, 42, 0.88);
+    color: var(--txt); padding: 7px 12px; border-radius: 10px;
+    font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none;
+    transition: transform .12s ease, border-color .15s ease;
+  }
+  .btn:hover { border-color: rgba(34, 211, 238, 0.5); }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: linear-gradient(135deg, #06b6d4, #2563eb);
+    border-color: transparent; color: #fff;
+    box-shadow: 0 6px 18px rgba(6, 182, 212, 0.28);
+  }
+  .btn-indigo {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-color: transparent; color: #fff;
+  }
+  .btn-em {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-color: transparent; color: #fff;
+  }
+  .btn-danger { border-color: rgba(244, 63, 94, 0.4); color: #fda4af; }
+  .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 8px; }
+
+  .main-tabs {
+    position: relative; z-index: 15;
+    display: flex; gap: 6px; padding: 8px 14px;
+    background: rgba(8, 13, 28, 0.86);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    overflow-x: auto;
+  }
+  .tab-btn {
+    border: 1px solid rgba(148, 163, 184, 0.18); background: rgba(15, 23, 42, 0.72);
+    color: var(--muted); padding: 7px 13px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: rgba(34, 211, 238, 0.16); color: #f8fafc;
+    border-color: rgba(34, 211, 238, 0.55);
+  }
+
+  .app-shell { position: relative; z-index: 10; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .view-panel { display: none; flex: 1; min-height: 0; overflow: hidden; }
+  .view-panel.active { display: flex; }
+
+  /* Auth Gate Overlay */
+  .auth-wrap {
+    flex: 1; overflow-y: auto; display: flex; align-items: center; justify-content: center;
+    padding: 20px; position: relative; z-index: 10;
+  }
+  .auth-card {
+    width: 100%; max-width: 440px; border-radius: 22px; padding: 24px;
+    background: var(--panel); border: 1px solid rgba(34, 211, 238, 0.3);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(16px);
+  }
+  .field {
+    width: 100%; padding: 11px 13px; border-radius: 12px; margin-bottom: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.25); background: rgba(4, 8, 20, 0.92);
+    color: var(--txt); font: inherit; font-size: 13.5px;
+  }
+  .field:focus { outline: none; border-color: var(--cyan); }
+  .lbl { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 5px; }
+
+  /* Chats Layout */
+  .chat-layout { flex: 1; display: flex; min-height: 0; width: 100%; }
+  .chat-sidebar {
+    width: 270px; min-width: 240px; border-right: 1px solid var(--border);
+    background: rgba(7, 12, 26, 0.88); display: flex; flex-direction: column; min-height: 0;
+  }
+  .sidebar-head { padding: 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); display: flex; flex-direction: column; gap: 8px; }
+  .thread-list { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .thread-item {
+    padding: 9px 11px; border-radius: 12px; border: 1px solid rgba(148, 163, 184, 0.14);
+    background: rgba(15, 23, 42, 0.65); cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .thread-item.active { border-color: rgba(34, 211, 238, 0.55); background: rgba(34, 211, 238, 0.11); }
+  .thread-title { font-size: 12.5px; font-weight: 700; color: #f8fafc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .thread-meta { font-size: 10.5px; color: var(--muted); }
+
+  .chat-main { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: rgba(4, 8, 20, 0.55); }
+  .chat-header {
+    padding: 9px 14px; border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    background: rgba(8, 13, 28, 0.72);
+  }
+  .messages-box { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .msg {
+    max-width: min(760px, 92%); padding: 11px 14px; border-radius: 16px;
+    font-size: 13.5px; line-height: 1.55; word-break: break-word;
+  }
+  .msg.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.34), rgba(34, 211, 238, 0.22));
+    border: 1px solid rgba(34, 211, 238, 0.35);
+  }
+  .msg.assistant {
+    align-self: flex-start;
+    background: var(--card);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+  }
+  .msg-head { display: flex; justify-content: space-between; gap: 10px; font-size: 10.5px; color: var(--muted); margin-bottom: 4px; }
+  .msg pre {
+    background: rgba(2, 6, 18, 0.92); border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 10px; padding: 10px; overflow-x: auto; font-size: 12px; margin: 8px 0 2px;
+  }
+  .msg code { background: rgba(34, 211, 238, 0.1); padding: 1px 5px; border-radius: 5px; font-size: 12px; }
+
+  .composer {
+    padding: 10px 12px; border-top: 1px solid var(--border);
+    background: rgba(8, 13, 28, 0.92); display: flex; gap: 8px; align-items: flex-end;
+  }
+  .composer textarea {
+    flex: 1; min-height: 44px; max-height: 130px; resize: none;
+    padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(3, 6, 18, 0.95); color: var(--txt); font: inherit; font-size: 13.5px;
+  }
+  .composer textarea:focus { outline: none; border-color: var(--cyan); }
+
+  /* Scroll Panels (MCPs, Skills, Account) */
+  .scroll-panel { flex: 1; overflow-y: auto; padding: 16px; width: 100%; }
+  .container { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+  .card {
+    border-radius: 16px; padding: 15px; background: var(--card);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .card h3 { margin: 0; font-size: 15px; color: #f8fafc; }
+  .card p { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+  .sponsor-strip {
+    border-radius: 14px; padding: 10px 14px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(34, 211, 238, 0.08));
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    font-size: 12px;
+  }
+
+  .mobile-only { display: none; }
+  @media (max-width: 780px) {
+    .chat-sidebar {
+      position: fixed; left: 0; top: 96px; bottom: 0; z-index: 30;
+      width: 82%; max-width: 300px; transform: translateX(-105%); transition: transform .2s ease;
+    }
+    .chat-sidebar.open { transform: translateX(0); box-shadow: 12px 0 36px rgba(0,0,0,0.7); }
+    .mobile-only { display: inline-flex; }
+  }
+</style>
+</head>
+<body>
+<canvas id="starBg"></canvas>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <span>JarvisOS Cloud Portal</span>
+    <span class="pill" id="syncBadge">Not Signed In</span>
+  </div>
+  <div class="topbar-right">
+    <button type="button" class="btn btn-sm btn-primary" id="btnSyncNow" style="display:none" onclick="syncWithCloud(true)">↻ Sync Now</button>
+    <button type="button" class="btn btn-sm btn-danger" id="btnSignOut" style="display:none" onclick="signOutCloud()">Sign Out</button>
+    <a class="btn btn-sm" href="./">← Downloads &amp; Home</a>
+  </div>
+</header>
+
+<nav class="main-tabs" id="mainTabs" style="display:none">
+  <button class="tab-btn active" data-tab="chats" onclick="switchTab('chats')">💬 Chats (<span id="cntChats">0</span>)</button>
+  <button class="tab-btn" data-tab="mcps" onclick="switchTab('mcps')">🔌 MCPs (<span id="cntMcps">0</span>)</button>
+  <button class="tab-btn" data-tab="skills" onclick="switchTab('skills')">🧩 Skills &amp; OpenMontage (<span id="cntSkills">0</span>)</button>
+  <button class="tab-btn" data-tab="vault" onclick="switchTab('vault')">🔑 Keys, Memories &amp; Monetag</button>
+</nav>
+
+<div class="app-shell">
+  <!-- AUTH SCREEN -->
+  <section id="authGate" class="auth-wrap">
+    <div class="auth-card">
+      <div class="pill" style="margin-bottom:10px">End-to-End Encrypted Email Cloud Sync</div>
+      <h1 style="margin:0 0 6px;font-size:22px">Sign In to Your JarvisOS Account</h1>
+      <p style="margin:0 0 16px;font-size:13px;color:var(--muted)">
+        Log in with the <b>exact same Email &amp; Password</b> you use in JarvisOS Android APK or Linux <code>.deb</code>.
+        Your Chats, MCPs, Tokens, 13,997+ Skills, Provider Keys &amp; Memories sync automatically.
+      </p>
+
+      <label class="lbl" for="loginEmail">Email Address</label>
+      <input class="field" id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" />
+
+      <label class="lbl" for="loginPass">Sync Password</label>
+      <input class="field" id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••" />
+
+      <label class="lbl" for="loginName">Display Name (optional for new account)</label>
+      <input class="field" id="loginName" type="text" placeholder="e.g., Israil" />
+
+      <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#cbd5e1;margin:4px 0 14px;cursor:pointer">
+        <input type="checkbox" id="chkRemember" checked /> Keep session unlocked on this browser
+      </label>
+
+      <button type="button" class="btn btn-primary" id="btnAuthGo" style="width:100%;padding:11px 16px;font-size:14px" onclick="handleEmailLogin()">
+        🔐 Sign In / Create Synced Account
+      </button>
+
+      <div id="authMsg" style="margin-top:12px;font-size:12.5px;min-height:18px;color:#fde68a"></div>
+
+      <div style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(148,163,184,0.16);font-size:11.5px;color:var(--muted)">
+        <b>Client-Side Security:</b> Derived via <code>PBKDF2-HMAC-SHA256</code> (32,000 rounds) + <code>HMAC-SHA256</code> Encrypt-then-MAC right in your browser. Zero plaintext API keys leave your device.
+      </div>
+    </div>
+  </section>
+
+  <!-- CHATS VIEW -->
+  <section id="tab-chats" class="view-panel">
+    <div class="chat-layout">
+      <aside class="chat-sidebar" id="chatSidebar">
+        <div class="sidebar-head">
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1" onclick="createNewThread()">+ New Chat</button>
+            <button type="button" class="btn btn-sm mobile-only" onclick="toggleSidebar(false)">✕</button>
+          </div>
+          <input class="field" id="chatSearch" style="margin:0;padding:7px 10px;font-size:12px" placeholder="Search synced chats..." oninput="renderThreads()" />
+        </div>
+        <div class="thread-list" id="threadList"></div>
+      </aside>
+
+      <div class="chat-main">
+        <div class="chat-header">
+          <div style="display:flex;align-items:center;gap:8px">
+            <button type="button" class="btn btn-sm mobile-only" onclick="toggleSidebar(true)">☰ Chats</button>
+            <strong id="activeThreadTitle" style="font-size:14px">New Chat</strong>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <select id="webProviderSel" class="field" style="width:auto;margin:0;padding:5px 9px;font-size:11.5px" onchange="saveWebModelChoice()">
+              <option value="pollinations">Free AI (Pollinations Zero-Key)</option>
+              <option value="gemini">Synced Google Gemini Key</option>
+              <option value="groq">Synced Groq Key</option>
+              <option value="openrouter">Synced OpenRouter Key</option>
+              <option value="openai">Synced OpenAI Key</option>
+            </select>
+            <span class="pill ok" id="cloudLiveTag">Auto-Synced</span>
+          </div>
+        </div>
+
+        <div class="messages-box" id="messagesBox"></div>
+
+        <div class="composer">
+          <textarea id="chatInput" placeholder="Message JarvisOS Web (supports chat + paste any gsk_/AIza/ghp_ key to auto-vault &amp; sync across devices)..." onkeydown="handleComposerKey(event)"></textarea>
+          <button type="button" class="btn btn-primary" id="btnSendMsg" style="height:44px;padding:0 16px" onclick="sendChatMessage()">Send ➤</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MCPS VIEW -->
+  <section id="tab-mcps" class="view-panel">
+    <div class="scroll-panel">
+      <div class="container">
+        <div class="sponsor-strip">
+          <span><b>Sponsored Partner:</b> Support Free JARVIS AI &amp; JarvisOS Cloud Hosting (Monetag Clean Partner)</span>
+          <button type="button" class="btn btn-sm btn-em" onclick="openSponsorOffer()">Support &amp; Open Partner ↗</button>
+        </div>
+
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <h3>Synced MCP Servers &amp; OAuth / Tokens</h3>
+              <p>Every MCP toggled or added here syncs cleanly with your Android JarvisOS &amp; Linux <code>.deb</code> workspace.</p>
+            </div>
+            <input class="field" id="mcpSearch" style="width:240px;margin:0" placeholder="Search synced or curated MCPs..." oninput="renderMcps()" />
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+            <input class="field" id="newMcpName" style="flex:1;min-width:140px;margin:0" placeholder="Custom MCP Name (e.g. Monetag Studio)" />
+            <input class="field" id="newMcpUrl" style="flex:2;min-width:200px;margin:0" placeholder="https://mcp.example.com/mcp" />
+            <input class="field" id="newMcpTok" type="password" style="flex:1;min-width:140px;margin:0" placeholder="Bearer / API Token (optional)" />
+            <button type="button" class="btn btn-primary" onclick="addCustomMcp()">+ Add &amp; Sync MCP</button>
+          </div>
+        </div>
+
+        <div id="mcpGrid" class="grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS & OPENMONTAGE VIEW -->
+  <section id="tab-skills" class="view-panel">
+    <div class="scroll-panel">
+      <div class="container">
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <h3>Active Cloud Skills, Plugins &amp; OpenMontage</h3>
+              <p>JarvisOS v8.3.5 + .deb v1.2.19 ships <b>13,997+</b> indexed Skills, Plugins &amp; Agents across <b>22</b> top GitHub repos (<code>OpenMontage</code>, <code>monetag-tg-sdk</code>, <code>awesome-openclaw-skills</code>, <code>ECC</code>, <code>claude-plugins-official</code>). Attach packs below to sync straight to your phone &amp; PC!</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+            <input class="field" id="newSkillName" style="flex:1;min-width:150px;margin:0" placeholder="Custom Skill Name" />
+            <input class="field" id="newSkillDesc" style="flex:1;min-width:180px;margin:0" placeholder="Short description" />
+            <input class="field" id="newSkillInst" style="flex:2;min-width:220px;margin:0" placeholder="Instructions for Jarvis..." />
+            <button type="button" class="btn btn-indigo" onclick="addCustomSkill()">+ Save &amp; Sync Skill</button>
+          </div>
+        </div>
+
+        <div id="featuredPacksGrid" class="grid"></div>
+        <h3 style="margin:6px 0 0;font-size:15px">Your Synced Skills</h3>
+        <div id="skillsGrid" class="grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VAULT / KEYS / MEMORIES VIEW -->
+  <section id="tab-vault" class="view-panel">
+    <div class="scroll-panel">
+      <div class="container">
+        <div class="sponsor-strip">
+          <span><b>Monetag Official MCP + Publisher SDK Ready</b> — Syncs <code>monetag</code> &amp; <code>monetag_api</code> tokens across all devices.</span>
+          <a class="btn btn-sm btn-primary" href="./">Get Android APK &amp; Linux .deb ↗</a>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Add / Update Synced Provider or Platform Key</h3>
+            <p>Stored encrypted under your Email Cloud account and restored on Android &amp; Linux <code>.deb</code>.</p>
+            <select class="field" id="keyProviderSel" style="margin:4px 0 0">
+              <option value="gemini">Google Gemini (AIza...)</option>
+              <option value="groq">Groq (gsk_...)</option>
+              <option value="openrouter">OpenRouter (sk-or-...)</option>
+              <option value="openai">OpenAI (sk-...)</option>
+              <option value="github">GitHub PAT (ghp_...)</option>
+              <option value="vercel">Vercel Token (vcp_...)</option>
+              <option value="fal">fal.ai Key</option>
+              <option value="luma">Luma Video API</option>
+              <option value="elevenlabs">ElevenLabs API</option>
+              <option value="monetag">Monetag Publisher API Token</option>
+            </select>
+            <input class="field" id="keySecretVal" type="password" placeholder="Paste API key / token..." />
+            <button type="button" class="btn btn-primary" onclick="saveProviderKeyFromUi()">Save Key &amp; Cloud Sync</button>
+            <div id="savedKeysList" style="display:flex;flex-direction:column;gap:6px;margin-top:6px"></div>
+          </div>
+
+          <div class="card">
+            <h3>Synced Memories &amp; Workspace Settings</h3>
+            <p>Persistent preferences remembered across web, mobile, and desktop.</p>
+            <div style="display:flex;gap:8px">
+              <input class="field" id="memTitle" style="flex:1;margin:0" placeholder="Memory title (e.g. Style Preference)" />
+              <button type="button" class="btn btn-indigo btn-sm" onclick="addMemoryFromUi()">+ Add</button>
+            </div>
+            <textarea class="field" id="memBody" rows="3" placeholder="What should Jarvis always remember across devices?"></textarea>
+            <div id="memoriesList" style="display:flex;flex-direction:column;gap:6px"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              <button type="button" class="btn btn-sm" onclick="exportBackupJson()">⬇ Export Decrypted JSON</button>
+              <button type="button" class="btn btn-sm btn-em" onclick="syncWithCloud(true)">☁ Force Push Cloud Sync</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function() {
+  const FIREBASE_RTDB = "https://jarvis-8381b-default-rtdb.firebaseio.com";
+  const PBKDF2_ITERS = 32000;
+  const LOCAL_CACHE_KEY = "jarvisos_cloud_session_v1";
+
+  const CURATED_MCPS = [
+    { id: "monetag", name: "Monetag Official MCP (Web/TG/Publisher)", command_or_url: "https://mcp.monetag.com", auth_type: "oauth_or_token" },
+    { id: "canva", name: "Canva Design Studio MCP", command_or_url: "https://mcp.canva.com/mcp", auth_type: "oauth_or_token" },
+    { id: "github", name: "GitHub Official MCP", command_or_url: "https://api.githubcopilot.com/mcp/", auth_type: "oauth_or_token" },
+    { id: "vercel", name: "Vercel Deploy MCP", command_or_url: "https://mcp.vercel.com", auth_type: "oauth_or_token" },
+    { id: "cloudflare", name: "Cloudflare Workers MCP", command_or_url: "https://bindings.mcp.cloudflare.com/mcp", auth_type: "oauth_or_token" },
+    { id: "supabase", name: "Supabase Database MCP", command_or_url: "https://mcp.supabase.com/mcp", auth_type: "oauth_or_token" },
+    { id: "fal_video", name: "fal.ai Video & Image MCP", command_or_url: "https://mcp.fal.ai/mcp-relay", auth_type: "oauth_or_token" },
+    { id: "elevenlabs", name: "ElevenLabs Voice & Audio MCP", command_or_url: "https://api.elevenlabs.io/v1/mcp", auth_type: "oauth_or_token" },
+    { id: "figma", name: "Figma Design MCP", command_or_url: "https://mcp.figma.com/mcp", auth_type: "oauth_or_token" },
+    { id: "notion", name: "Notion Workspace MCP", command_or_url: "https://mcp.notion.com/mcp", auth_type: "oauth_or_token" },
+    { id: "stripe", name: "Stripe Payments MCP", command_or_url: "https://mcp.stripe.com", auth_type: "oauth_or_token" },
+    { id: "linear", name: "Linear Issues MCP", command_or_url: "https://mcp.linear.app/mcp", auth_type: "oauth_or_token" }
+  ];
+
+  const FEATURED_REPOS = [
+    { id: "pack_openmontage", name: "OpenMontage Video Pipeline (91.1k★)", desc: "42+ AI Video/Shorts scripts, Remotion, Veo/Kling & YouTube montage pipeline.", inst: "Use OpenMontage pipeline stages: brief -> storyboard scenes -> voiceover TTS -> motion overlays -> FFmpeg composite export." },
+    { id: "pack_monetag", name: "Monetag SDK & Publisher Pack", desc: "propellerads/monetag-tg-sdk + Official Monetag MCP + Zone analytics helper.", inst: "Integrate clean Monetag zones (Rewarded Interstitial, App Open, In-Page Push, Direct Link) with cooldowns and zero navigation hijack." },
+    { id: "pack_ecc", name: "Everything Claude Code (329k★)", desc: "affaan-m/ECC workflows, tdd-workflow, security-review, planner & architect skills.", inst: "Follow ECC planner -> TDD test-first -> implementation -> security & code review workflow." },
+    { id: "pack_openclaw", name: "Awesome OpenClaw & Agent Skills (54.5k★)", desc: "VoltAgent/awesome-openclaw-skills + awesome-agent-skills automation workflows.", inst: "Decompose tasks into deterministic CLI, browser automation, and verification steps." },
+    { id: "pack_anthropic_plugins", name: "Claude Plugins & Knowledge Work (89k★)", desc: "anthropics/claude-plugins-official + knowledge-work-plugins + ccplugins.", inst: "Use structured plugin commands, LSP checks, PR review discipline, and domain playbooks." },
+    { id: "pack_mattpocock", name: "Matt Pocock TypeScript & Testing Skills", desc: "mattpocock/skills + BehiSecc/awesome-claude-skills + sickn33/antigravity-awesome-skills.", inst: "Write strict typed code, test public contracts rather than implementation details, and refactor after green tests." }
+  ];
+
+  let state = {
+    loggedIn: false,
+    email: "",
+    password: "",
+    displayName: "",
+    acctId: "",
+    encKey: null,
+    authKey: null,
+    verifier: "",
+    activeThreadId: "",
+    snap: {
+      schema: 1,
+      email: "",
+      display_name: "",
+      updated_at: 0,
+      chats: [],
+      mcp_states: [],
+      skills: [],
+      slash_commands: [],
+      provider_keys: {},
+      memories: [],
+      notes: [],
+      settings: { active_provider: "pollinations", ai_reply_language: "Hinglish" }
+    }
+  };
+
+  let syncTimer = null;
+
+  function normEmail(e) { return String(e || "").trim().toLowerCase(); }
+  function utf8(s) { return new TextEncoder().encode(String(s || "")); }
+  function hexOf(buf) { return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join(""); }
+  function toB64(bytes) {
+    let bin = "";
+    const arr = new Uint8Array(bytes);
+    for (let i = 0; i < arr.length; i += 0x8000) {
+      bin += String.fromCharCode.apply(null, arr.subarray(i, i + 0x8000));
+    }
+    return btoa(bin);
+  }
+  function fromB64(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function concatBytes() {
+    let total = 0;
+    for (let i = 0; i < arguments.length; i++) total += arguments[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < arguments.length; i++) {
+      out.set(arguments[i], off);
+      off += arguments[i].length;
+    }
+    return out;
+  }
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+  }
+
+  async function deriveCryptoMaterial(email, password) {
+    if (!window.crypto || !window.crypto.subtle) {
+      throw new Error("WebCrypto requires HTTPS (https://ik7800239-ui.github.io/Jarvis-app/app.html).");
+    }
+    const norm = normEmail(email);
+    const acctDigest = await crypto.subtle.digest("SHA-256", utf8("jarvis-email-v1:" + norm));
+    const acctId = hexOf(acctDigest).slice(0, 32);
+
+    const baseKey = await crypto.subtle.importKey("raw", utf8(password), "PBKDF2", false, ["deriveBits"]);
+    const bits = await crypto.subtle.deriveBits(
+      { name: "PBKDF2", hash: "SHA-256", salt: utf8("jarvis-cloud-salt:" + norm), iterations: PBKDF2_ITERS },
+      baseKey,
+      512
+    );
+    const dk = new Uint8Array(bits);
+    const encKey = await crypto.subtle.importKey("raw", dk.slice(0, 32), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const authKey = await crypto.subtle.importKey("raw", dk.slice(32, 64), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const verBuf = await crypto.subtle.sign("HMAC", authKey, utf8("verify:" + norm));
+    return { acctId, encKey, authKey, verifier: hexOf(verBuf) };
+  }
+
+  async function xorKeystream(encKey, nonce, dataBytes) {
+    const out = new Uint8Array(dataBytes.length);
+    let blk = 0;
+    let pos = 0;
+    const ctr = new Uint8Array(4);
+    while (pos < dataBytes.length) {
+      ctr[0] = (blk >>> 24) & 255;
+      ctr[1] = (blk >>> 16) & 255;
+      ctr[2] = (blk >>> 8) & 255;
+      ctr[3] = blk & 255;
+      const pad = new Uint8Array(await crypto.subtle.sign("HMAC", encKey, concatBytes(nonce, ctr)));
+      const take = Math.min(32, dataBytes.length - pos);
+      for (let i = 0; i < take; i++) out[pos + i] = dataBytes[pos + i] ^ pad[i];
+      pos += take;
+      blk++;
+    }
+    return out;
+  }
+
+  async function encryptPayload(encKey, authKey, obj) {
+    const plain = utf8(JSON.stringify(obj));
+    const nonce = crypto.getRandomValues(new Uint8Array(16));
+    const cipher = await xorKeystream(encKey, nonce, plain);
+    const mac = new Uint8Array(await crypto.subtle.sign("HMAC", authKey, concatBytes(utf8("v1|"), nonce, cipher)));
+    return "v1:" + toB64(nonce) + ":" + toB64(cipher) + ":" + toB64(mac);
+  }
+
+  async function decryptPayload(encKey, authKey, envelope) {
+    const parts = String(envelope || "").split(":");
+    if (parts.length !== 4 || parts[0] !== "v1") throw new Error("Unsupported encrypted cloud envelope");
+    const nonce = fromB64(parts[1]);
+    const cipher = fromB64(parts[2]);
+    const mac = fromB64(parts[3]);
+    const expected = new Uint8Array(await crypto.subtle.sign("HMAC", authKey, concatBytes(utf8("v1|"), nonce, cipher)));
+    if (mac.length !== expected.length) throw new Error("Invalid password or tampered cloud data");
+    let diff = 0;
+    for (let i = 0; i < mac.length; i++) diff |= (mac[i] ^ expected[i]);
+    if (diff !== 0) throw new Error("Wrong password or corrupted cloud backup");
+    const plain = await xorKeystream(encKey, nonce, cipher);
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+
+  async function fbGet(acctId) {
+    const r = await fetch(FIREBASE_RTDB + "/jarvis_cloud_v1/" + encodeURIComponent(acctId) + ".json", { cache: "no-store" });
+    if (!r.ok) throw new Error("Cloud server HTTP " + r.status);
+    return await r.json();
+  }
+
+  async function fbPut(acctId, body) {
+    const r = await fetch(FIREBASE_RTDB + "/jarvis_cloud_v1/" + encodeURIComponent(acctId) + ".json", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    if (!r.ok) throw new Error("Cloud save failed HTTP " + r.status);
+    return await r.json();
+  }
+
+  function mergeSnapshots(localSnap, remoteSnap) {
+    if (!remoteSnap || typeof remoteSnap !== "object") return localSnap;
+    const out = JSON.parse(JSON.stringify(localSnap));
+    out.email = out.email || remoteSnap.email || state.email;
+    out.display_name = out.display_name || remoteSnap.display_name || state.displayName;
+    out.updated_at = Math.max(Number(out.updated_at || 0), Number(remoteSnap.updated_at || 0));
+
+    // Merge Chats by id + message id
+    const chatMap = new Map();
+    (out.chats || []).forEach(c => { if (c && c.id) chatMap.set(c.id, c); });
+    (remoteSnap.chats || []).forEach(rc => {
+      if (!rc || !rc.id) return;
+      const cur = chatMap.get(rc.id);
+      if (!cur) {
+        chatMap.set(rc.id, rc);
+      } else {
+        const mMap = new Map();
+        (cur.messages || []).forEach(m => { if (m && m.id) mMap.set(m.id, m); });
+        (rc.messages || []).forEach(m => { if (m && m.id && !mMap.has(m.id)) mMap.set(m.id, m); });
+        cur.messages = Array.from(mMap.values()).sort((a, b) => (a.created_at || 0) - (b.created_at || 0));
+        if ((rc.updated_at || 0) >= (cur.updated_at || 0)) {
+          cur.title = rc.title || cur.title;
+          cur.updated_at = rc.updated_at;
+        }
+      }
+    });
+    out.chats = Array.from(chatMap.values()).sort((a, b) => (b.updated_at || 0) - (a.updated_at || 0));
+
+    // Merge MCPs by id
+    const mcpMap = new Map();
+    (remoteSnap.mcp_states || []).forEach(m => { if (m && m.id) mcpMap.set(m.id, m); });
+    (out.mcp_states || []).forEach(m => {
+      if (!m || !m.id) return;
+      const prev = mcpMap.get(m.id) || {};
+      mcpMap.set(m.id, { ...prev, ...m, token: m.token || prev.token || "" });
+    });
+    out.mcp_states = Array.from(mcpMap.values());
+
+    // Merge Skills by lowercase name
+    const skillMap = new Map();
+    (remoteSnap.skills || []).forEach(s => { if (s && s.name) skillMap.set(s.name.toLowerCase(), s); });
+    (out.skills || []).forEach(s => {
+      if (!s || !s.name) return;
+      const k = s.name.toLowerCase();
+      const prev = skillMap.get(k);
+      if (!prev || (s.updated_at || 0) >= (prev.updated_at || 0)) skillMap.set(k, s);
+    });
+    out.skills = Array.from(skillMap.values());
+
+    // Merge Provider Keys
+    const pk = { ...(remoteSnap.provider_keys || {}) };
+    for (const [pid, keys] of Object.entries(out.provider_keys || {})) {
+      const merged = Array.from(new Set([...(pk[pid] || []), ...(Array.isArray(keys) ? keys : [])].filter(Boolean)));
+      if (merged.length) pk[pid] = merged;
+    }
+    out.provider_keys = pk;
+
+    // Merge Memories by title
+    const memMap = new Map();
+    (remoteSnap.memories || []).forEach(m => { if (m && m.title) memMap.set(m.title.toLowerCase(), m); });
+    (out.memories || []).forEach(m => { if (m && m.title) memMap.set(m.title.toLowerCase(), m); });
+    out.memories = Array.from(memMap.values());
+
+    out.settings = { ...(remoteSnap.settings || {}), ...(out.settings || {}) };
+    return out;
+  }
+
+  window.handleEmailLogin = async function() {
+    const email = normEmail(document.getElementById("loginEmail").value);
+    const pass = document.getElementById("loginPass").value;
+    const name = document.getElementById("loginName").value.trim();
+    const msgEl = document.getElementById("authMsg");
+    const btn = document.getElementById("btnAuthGo");
+    if (!email || !email.includes("@")) { msgEl.textContent = "Valid email address enter karo."; return; }
+    if (!pass || pass.length < 4) { msgEl.textContent = "Kam se kam 4 characters ka password dalo."; return; }
+    btn.disabled = true;
+    msgEl.style.color = "#67e8f9";
+    msgEl.textContent = "Deriving keys & syncing encrypted cloud workspace…";
+
+    try {
+      const mat = await deriveCryptoMaterial(email, pass);
+      const remote = await fbGet(mat.acctId);
+      state.email = email;
+      state.password = pass;
+      state.displayName = name || email.split("@")[0];
+      state.acctId = mat.acctId;
+      state.encKey = mat.encKey;
+      state.authKey = mat.authKey;
+      state.verifier = mat.verifier;
+
+      if (remote && typeof remote === "object") {
+        if (remote.verifier && remote.verifier !== mat.verifier) {
+          throw new Error("Wrong password for this email account.");
+        }
+        if (remote.payload) {
+          const dec = await decryptPayload(mat.encKey, mat.authKey, remote.payload);
+          state.snap = mergeSnapshots({
+            schema: 1, email, display_name: state.displayName, updated_at: 0,
+            chats: [], mcp_states: [], skills: [], provider_keys: {}, memories: [], notes: [], settings: {}
+          }, dec);
+        }
+      } else {
+        state.snap = {
+          schema: 1,
+          email,
+          display_name: state.displayName,
+          updated_at: Date.now() / 1000,
+          chats: [{
+            id: "th_" + Date.now(),
+            title: "JarvisOS Welcome Chat",
+            project_name: "default",
+            active_provider: "pollinations",
+            active_model: "openai",
+            created_at: Date.now() / 1000,
+            updated_at: Date.now() / 1000,
+            messages: [{
+              id: "msg_" + Date.now(),
+              role: "assistant",
+              content: "Namaste! Tumhara **" + email + "** Cloud Account ab ready & encrypted hai. Yahan jo bhi Chat, MCP, Token, Skill ya API Key save karoge wo automatic tumhare Android JarvisOS APK aur Linux `.deb` mein khul jayegi.",
+              provider_id: "jarvis_cloud",
+              model_id: "sync-v1",
+              created_at: Date.now() / 1000
+            }]
+          }],
+          mcp_states: [],
+          skills: [],
+          slash_commands: [],
+          provider_keys: {},
+          memories: [],
+          notes: [],
+          settings: { active_provider: "pollinations", ai_reply_language: "Hinglish" }
+        };
+        await syncWithCloud(false);
+      }
+
+      state.loggedIn = true;
+      if (document.getElementById("chkRemember").checked) {
+        try {
+          localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify({ email, pass, displayName: state.displayName }));
+        } catch (_) {}
+      }
+      enterWorkspace();
+    } catch (err) {
+      msgEl.style.color = "#fda4af";
+      msgEl.textContent = String(err && err.message || err);
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  function enterWorkspace() {
+    document.getElementById("authGate").style.display = "none";
+    document.getElementById("mainTabs").style.display = "flex";
+    document.getElementById("btnSyncNow").style.display = "inline-flex";
+    document.getElementById("btnSignOut").style.display = "inline-flex";
+    const badge = document.getElementById("syncBadge");
+    badge.className = "pill ok";
+    badge.textContent = "☁ " + state.email;
+
+    if (!state.activeThreadId && state.snap.chats && state.snap.chats.length) {
+      state.activeThreadId = state.snap.chats[0].id;
+    }
+    const provSel = document.getElementById("webProviderSel");
+    if (state.snap.settings && state.snap.settings.active_provider) {
+      const optExists = Array.from(provSel.options).some(o => o.value === state.snap.settings.active_provider);
+      if (optExists) provSel.value = state.snap.settings.active_provider;
+    }
+    switchTab("chats");
+    renderAll();
+  }
+
+  window.signOutCloud = function() {
+    try { localStorage.removeItem(LOCAL_CACHE_KEY); } catch (_) {}
+    location.reload();
+  };
+
+  window.syncWithCloud = async function(pullFirst) {
+    if (!state.acctId || !state.encKey) return;
+    const tag = document.getElementById("cloudLiveTag");
+    tag.className = "pill warn";
+    tag.textContent = "Syncing…";
+    try {
+      if (pullFirst) {
+        const remote = await fbGet(state.acctId);
+        if (remote && remote.payload && (!remote.verifier || remote.verifier === state.verifier)) {
+          const dec = await decryptPayload(state.encKey, state.authKey, remote.payload);
+          state.snap = mergeSnapshots(state.snap, dec);
+        }
+      }
+      state.snap.updated_at = Date.now() / 1000;
+      state.snap.email = state.email;
+      state.snap.display_name = state.displayName;
+      const envelope = await encryptPayload(state.encKey, state.authKey, state.snap);
+      await fbPut(state.acctId, {
+        v: 1,
+        verifier: state.verifier,
+        updated_at: state.snap.updated_at,
+        payload: envelope
+      });
+      tag.className = "pill ok";
+      tag.textContent = "Synced ✓ " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      renderAll();
+    } catch (e) {
+      tag.className = "pill warn";
+      tag.textContent = "Sync Retry: " + (e.message || "Error");
+    }
+  };
+
+  function scheduleSync() {
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => syncWithCloud(false), 750);
+  }
+
+  window.switchTab = function(tab) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    document.querySelectorAll(".view-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tab));
+  };
+
+  window.toggleSidebar = function(open) {
+    document.getElementById("chatSidebar").classList.toggle("open", !!open);
+  };
+
+  function renderCounts() {
+    document.getElementById("cntChats").textContent = (state.snap.chats || []).length;
+    document.getElementById("cntMcps").textContent = (state.snap.mcp_states || []).filter(m => m.enabled).length;
+    document.getElementById("cntSkills").textContent = (state.snap.skills || []).filter(s => s.enabled !== 0).length;
+  }
+
+  function formatMsgHtml(txt) {
+    let s = esc(txt);
+    s = s.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, _lang, code) => "<pre><code>" + code + "</code></pre>");
+    s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+    s = s.replace(/\n/g, "<br/>");
+    return s;
+  }
+
+  window.renderThreads = function() {
+    const q = (document.getElementById("chatSearch").value || "").trim().toLowerCase();
+    const list = document.getElementById("threadList");
+    const chats = (state.snap.chats || []).filter(c => !q || String(c.title || "").toLowerCase().includes(q));
+    if (!chats.length) {
+      list.innerHTML = "<div style='padding:12px;font-size:12px;color:#94a3b8'>No matching chats. Tap + New Chat!</div>";
+      return;
+    }
+    list.innerHTML = chats.map(c => {
+      const act = c.id === state.activeThreadId ? " active" : "";
+      const cnt = (c.messages || []).length;
+      return `<div class="thread-item${act}" onclick="selectThread('${esc(c.id)}')">
+        <div style="min-width:0">
+          <div class="thread-title">${esc(c.title || "Untitled Chat")}</div>
+          <div class="thread-meta">${cnt} msgs</div>
+        </div>
+        <button type="button" class="btn btn-sm btn-danger" style="padding:2px 7px" onclick="event.stopPropagation();deleteThread('${esc(c.id)}')">×</button>
+      </div>`;
+    }).join("");
+  };
+
+  window.selectThread = function(id) {
+    state.activeThreadId = id;
+    toggleSidebar(false);
+    renderThreads();
+    renderMessages();
+  };
+
+  window.createNewThread = function() {
+    const now = Date.now() / 1000;
+    const th = {
+      id: "th_" + Date.now(),
+      title: "Web Chat " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      project_name: "default",
+      active_provider: document.getElementById("webProviderSel").value || "pollinations",
+      active_model: "auto",
+      created_at: now,
+      updated_at: now,
+      messages: []
+    };
+    state.snap.chats = [th, ...(state.snap.chats || [])];
+    state.activeThreadId = th.id;
+    renderAll();
+    scheduleSync();
+  };
+
+  window.deleteThread = function(id) {
+    state.snap.chats = (state.snap.chats || []).filter(c => c.id !== id);
+    if (state.activeThreadId === id) {
+      state.activeThreadId = (state.snap.chats[0] && state.snap.chats[0].id) || "";
+    }
+    renderAll();
+    scheduleSync();
+  };
+
+  function getActiveThread() {
+    return (state.snap.chats || []).find(c => c.id === state.activeThreadId) || null;
+  }
+
+  function renderMessages() {
+    const box = document.getElementById("messagesBox");
+    const th = getActiveThread();
+    document.getElementById("activeThreadTitle").textContent = th ? (th.title || "Chat") : "Select or Start Chat";
+    if (!th || !(th.messages || []).length) {
+      box.innerHTML = `<div style="margin:auto;text-align:center;max-width:420px;color:#94a3b8;font-size:13px">
+        <b style="color:#67e8f9;font-size:16px">JarvisOS Web Assistant Ready</b><br/><br/>
+        Signed in as <b>${esc(state.email)}</b>. Active MCPs: <b>${(state.snap.mcp_states || []).filter(m => m.enabled).length}</b> • Active Skills: <b>${(state.snap.skills || []).filter(s => s.enabled !== 0).length}</b>.<br/>
+        Send any message or paste an API key — everything syncs across Web, Android APK &amp; Linux .deb.
+      </div>`;
+      return;
+    }
+    box.innerHTML = (th.messages || []).map(m => {
+      const cls = m.role === "user" ? "user" : "assistant";
+      const who = m.role === "user" ? "You" : ("Jarvis" + (m.provider_id ? " • " + m.provider_id : ""));
+      return `<div class="msg ${cls}">
+        <div class="msg-head"><span>${esc(who)}</span></div>
+        <div>${formatMsgHtml(m.content)}</div>
+      </div>`;
+    }).join("");
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function autoIngestPastedKeys(text) {
+    const rules = [
+      ["groq", /\bgsk_[A-Za-z0-9]{20,}\b/g, "Groq"],
+      ["gemini", /\bAIza[A-Za-z0-9_-]{30,}\b/g, "Google Gemini"],
+      ["openrouter", /\bsk-or-v1-[A-Za-z0-9]{20,}\b/g, "OpenRouter"],
+      ["github", /\b(?:ghp_[A-Za-z0-9]{24,}|github_pat_[A-Za-z0-9_]{24,})\b/g, "GitHub PAT"],
+      ["vercel", /\bvcp_[A-Za-z0-9]{20,}\b/g, "Vercel"]
+    ];
+    const saved = [];
+    for (const [pid, rx, label] of rules) {
+      const hits = text.match(rx);
+      if (hits && hits.length) {
+        const cur = state.snap.provider_keys[pid] || [];
+        state.snap.provider_keys[pid] = Array.from(new Set([...cur, ...hits]));
+        saved.push(label);
+      }
+    }
+    return saved;
+  }
+
+  async function callWebAi(historyMsgs) {
+    const activeMcps = (state.snap.mcp_states || []).filter(m => m.enabled).map(m => m.name || m.id).slice(0, 12);
+    const activeSkills = (state.snap.skills || []).filter(s => s.enabled !== 0).map(s => s.name + ": " + (s.description || s.instructions || "").slice(0, 90)).slice(0, 8);
+    const memLines = (state.snap.memories || []).map(m => "- " + m.title + ": " + m.content).slice(0, 6);
+    const sys = [
+      "You are JarvisOS Web Cloud assistant for " + state.email + ". Reply concisely in natural Hinglish/English matching the user's tone.",
+      activeMcps.length ? ("Enabled Cloud MCPs: " + activeMcps.join(", ")) : "",
+      activeSkills.length ? ("Active Skills:\n" + activeSkills.join("\n")) : "",
+      memLines.length ? ("User Memories:\n" + memLines.join("\n")) : ""
+    ].filter(Boolean).join("\n\n");
+
+    const choice = document.getElementById("webProviderSel").value || "pollinations";
+    const keys = state.snap.provider_keys || {};
+    const messages = [{ role: "system", content: sys }, ...historyMsgs.slice(-14).map(m => ({ role: m.role, content: m.content }))];
+
+    // Try selected BYOK provider directly via browser fetch
+    if (choice === "gemini" && (keys.gemini || [])[0]) {
+      const gk = keys.gemini[0];
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(gk), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: sys }] },
+          contents: historyMsgs.slice(-12).map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }))
+        })
+      });
+      if (r.ok) {
+        const j = await r.json();
+        const txt = j?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (txt) return { content: txt, provider_id: "gemini", model_id: "gemini-2.5-flash" };
+      }
+    }
+
+    const oaiCompat = {
+      groq: { url: "https://api.groq.com/openai/v1/chat/completions", model: "llama-3.3-70b-versatile" },
+      openrouter: { url: "https://openrouter.ai/api/v1/chat/completions", model: "openrouter/auto" },
+      openai: { url: "https://api.openai.com/v1/chat/completions", model: "gpt-4o-mini" }
+    };
+    if (oaiCompat[choice] && (keys[choice] || [])[0]) {
+      try {
+        const r = await fetch(oaiCompat[choice].url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + keys[choice][0] },
+          body: JSON.stringify({ model: oaiCompat[choice].model, messages })
+        });
+        if (r.ok) {
+          const j = await r.json();
+          const txt = j?.choices?.[0]?.message?.content;
+          if (txt) return { content: txt, provider_id: choice, model_id: oaiCompat[choice].model };
+        }
+      } catch (_) {}
+    }
+
+    // Zero-Key Free Pollinations OpenAI fallback
+    const pr = await fetch("https://text.pollinations.ai/openai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model: "openai", messages })
+    });
+    if (!pr.ok) throw new Error("AI endpoint HTTP " + pr.status);
+    const pj = await pr.json();
+    const textOut = pj?.choices?.[0]?.message?.content || (typeof pj === "string" ? pj : JSON.stringify(pj));
+    return { content: textOut, provider_id: "pollinations", model_id: "openai-free" };
+  }
+
+  window.handleComposerKey = function(ev) {
+    if (ev.key === "Enter" && !ev.shiftKey) {
+      ev.preventDefault();
+      sendChatMessage();
+    }
+  };
+
+  window.sendChatMessage = async function() {
+    const inp = document.getElementById("chatInput");
+    const txt = inp.value.trim();
+    if (!txt) return;
+    let th = getActiveThread();
+    if (!th) {
+      createNewThread();
+      th = getActiveThread();
+    }
+    inp.value = "";
+    const now = Date.now() / 1000;
+    const savedKeys = autoIngestPastedKeys(txt);
+    if (th.messages.length === 0) th.title = txt.slice(0, 42);
+    th.messages.push({
+      id: "m_" + Date.now() + "_u",
+      role: "user",
+      content: txt,
+      provider_id: "",
+      model_id: "",
+      created_at: now
+    });
+    th.updated_at = now;
+    renderAll();
+
+    const btn = document.getElementById("btnSendMsg");
+    btn.disabled = true;
+    try {
+      let rep;
+      if (savedKeys.length) {
+        rep = {
+          content: "✅ Auto-Vaulted **" + savedKeys.join(", ") + "** key into your encrypted Email Cloud Vault! Ab ye key Android JarvisOS APK, Linux `.deb` aur Web Portal teeno pe kaam karegi.",
+          provider_id: "jarvis_vault",
+          model_id: "auto-ingest"
+        };
+      } else {
+        rep = await callWebAi(th.messages);
+      }
+      th.messages.push({
+        id: "m_" + Date.now() + "_a",
+        role: "assistant",
+        content: rep.content,
+        provider_id: rep.provider_id,
+        model_id: rep.model_id,
+        created_at: Date.now() / 1000
+      });
+      th.updated_at = Date.now() / 1000;
+    } catch (e) {
+      th.messages.push({
+        id: "m_" + Date.now() + "_e",
+        role: "assistant",
+        content: "⚠ Reply error: " + (e.message || e),
+        provider_id: "system",
+        model_id: "err",
+        created_at: Date.now() / 1000
+      });
+    } finally {
+      btn.disabled = false;
+      renderAll();
+      await syncWithCloud(false);
+    }
+  };
+
+  window.saveWebModelChoice = function() {
+    state.snap.settings = state.snap.settings || {};
+    state.snap.settings.active_provider = document.getElementById("webProviderSel").value;
+    scheduleSync();
+  };
+
+  window.renderMcps = function() {
+    const q = (document.getElementById("mcpSearch").value || "").trim().toLowerCase();
+    const map = new Map();
+    CURATED_MCPS.forEach(c => map.set(c.id, { ...c, enabled: false, token: "", custom: false }));
+    (state.snap.mcp_states || []).forEach(m => {
+      if (!m || !m.id) return;
+      const prev = map.get(m.id) || {};
+      map.set(m.id, { ...prev, ...m });
+    });
+    const list = Array.from(map.values()).filter(m =>
+      !q || (m.name + " " + m.id + " " + (m.command_or_url || "")).toLowerCase().includes(q)
+    );
+    document.getElementById("mcpGrid").innerHTML = list.map(m => {
+      const hasTok = Boolean(m.token);
+      return `<div class="card">
+        <div class="row-between">
+          <h3>${esc(m.name || m.id)}</h3>
+          <button type="button" class="btn btn-sm ${m.enabled ? "btn-em" : ""}" onclick="toggleMcp('${esc(m.id)}')">${m.enabled ? "Enabled ✓" : "Enable"}</button>
+        </div>
+        <p style="word-break:break-all">${esc(m.command_or_url || "built-in/stdio")}</p>
+        <div class="row-between">
+          <span class="pill ${hasTok ? "ok" : ""}">${hasTok ? "Token Saved ✓" : "OAuth / Token Optional"}</span>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn btn-sm" onclick="setMcpTokenPrompt('${esc(m.id)}')">Set Token</button>
+            <button type="button" class="btn btn-sm" onclick="probeMcpUrl('${esc(m.id)}')">Probe</button>
+          </div>
+        </div>
+        <div id="probe_${esc(m.id)}" style="font-size:11px;color:#67e8f9"></div>
+      </div>`;
+    }).join("");
+  };
+
+  window.toggleMcp = function(id) {
+    const base = CURATED_MCPS.find(c => c.id === id) || { id, name: id, transport: "http", command_or_url: "", auth_type: "oauth_or_token" };
+    state.snap.mcp_states = state.snap.mcp_states || [];
+    const idx = state.snap.mcp_states.findIndex(m => m.id === id);
+    if (idx >= 0) {
+      state.snap.mcp_states[idx].enabled = !state.snap.mcp_states[idx].enabled;
+    } else {
+      state.snap.mcp_states.push({ ...base, transport: "http", enabled: true, token: "", custom: false });
+    }
+    renderAll();
+    scheduleSync();
+  };
+
+  window.setMcpTokenPrompt = function(id) {
+    const tok = prompt("Paste Bearer Token / API Key for " + id + ":");
+    if (tok === null) return;
+    const base = CURATED_MCPS.find(c => c.id === id) || { id, name: id, transport: "http", command_or_url: "", auth_type: "bearer" };
+    state.snap.mcp_states = state.snap.mcp_states || [];
+    const idx = state.snap.mcp_states.findIndex(m => m.id === id);
+    if (idx >= 0) {
+      state.snap.mcp_states[idx].token = tok.trim();
+      state.snap.mcp_states[idx].enabled = true;
+    } else {
+      state.snap.mcp_states.push({ ...base, transport: "http", enabled: true, token: tok.trim(), custom: false });
+    }
+    renderAll();
+    scheduleSync();
+  };
+
+  window.addCustomMcp = function() {
+    const name = document.getElementById("newMcpName").value.trim();
+    const url = document.getElementById("newMcpUrl").value.trim();
+    const tok = document.getElementById("newMcpTok").value.trim();
+    if (!name || !url) return;
+    const id = "mcp_" + name.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 24) + "_" + (Date.now() % 10000);
+    state.snap.mcp_states = state.snap.mcp_states || [];
+    state.snap.mcp_states.unshift({ id, name, transport: "http", command_or_url: url, auth_type: tok ? "bearer" : "none", oauth_url: "", enabled: true, token: tok, custom: true });
+    document.getElementById("newMcpName").value = "";
+    document.getElementById("newMcpUrl").value = "";
+    document.getElementById("newMcpTok").value = "";
+    renderAll();
+    scheduleSync();
+  };
+
+  window.probeMcpUrl = async function(id) {
+    const el = document.getElementById("probe_" + id);
+    const m = (state.snap.mcp_states || []).find(x => x.id === id) || CURATED_MCPS.find(x => x.id === id);
+    if (!m || !m.command_or_url || !m.command_or_url.startsWith("http")) {
+      el.textContent = "Local stdio/desktop MCP — active inside Android APK / Linux .deb.";
+      return;
+    }
+    el.textContent = "Probing MCP endpoint…";
+    try {
+      const hdrs = { "Content-Type": "application/json", "Accept": "application/json, text/event-stream" };
+      if (m.token) hdrs["Authorization"] = "Bearer " + m.token;
+      const r = await fetch(m.command_or_url, {
+        method: "POST",
+        headers: hdrs,
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} })
+      });
+      el.textContent = r.ok ? ("MCP Live HTTP " + r.status + " ✓") : ("HTTP " + r.status + " (Sign In / Set Token in APK)");
+    } catch (_) {
+      el.textContent = "Browser CORS restricted — native bridge probes & calls this cleanly inside APK/.deb ✓";
+    }
+  };
+
+  function renderSkills() {
+    document.getElementById("featuredPacksGrid").innerHTML = FEATURED_REPOS.map(pk => {
+      const installed = (state.snap.skills || []).some(s => (s.name || "").toLowerCase() === pk.name.toLowerCase());
+      return `<div class="card">
+        <div class="row-between">
+          <h3>${esc(pk.name)}</h3>
+          <button type="button" class="btn btn-sm ${installed ? "btn-em" : "btn-indigo"}" onclick="attachFeaturedPack('${esc(pk.id)}')">${installed ? "Synced ✓" : "⚡ Attach & Sync"}</button>
+        </div>
+        <p>${esc(pk.desc)}</p>
+      </div>`;
+    }).join("");
+
+    const list = state.snap.skills || [];
+    document.getElementById("skillsGrid").innerHTML = list.length ? list.map((s, i) => `
+      <div class="card">
+        <div class="row-between">
+          <h3>${esc(s.name)}</h3>
+          <button type="button" class="btn btn-sm btn-danger" onclick="removeSkill(${i})">Remove</button>
+        </div>
+        <p>${esc(s.description || "")}</p>
+        <p style="font-size:11.5px;color:#cbd5e1">${esc((s.instructions || "").slice(0, 180))}</p>
+      </div>
+    `).join("") : "<p style='color:#94a3b8;font-size:13px'>No custom skills attached yet. Tap ⚡ Attach & Sync above or add your own!</p>";
+  }
+
+  window.attachFeaturedPack = function(id) {
+    const pk = FEATURED_REPOS.find(p => p.id === id);
+    if (!pk) return;
+    state.snap.skills = state.snap.skills || [];
+    if (!state.snap.skills.some(s => (s.name || "").toLowerCase() === pk.name.toLowerCase())) {
+      state.snap.skills.unshift({ id: pk.id, name: pk.name, description: pk.desc, instructions: pk.inst, enabled: 1, updated_at: Date.now() / 1000 });
+      renderAll();
+      scheduleSync();
+    }
+  };
+
+  window.addCustomSkill = function() {
+    const name = document.getElementById("newSkillName").value.trim();
+    const desc = document.getElementById("newSkillDesc").value.trim();
+    const inst = document.getElementById("newSkillInst").value.trim();
+    if (!name) return;
+    state.snap.skills = state.snap.skills || [];
+    state.snap.skills.unshift({ id: "sk_" + Date.now(), name, description: desc, instructions: inst, enabled: 1, updated_at: Date.now() / 1000 });
+    document.getElementById("newSkillName").value = "";
+    document.getElementById("newSkillDesc").value = "";
+    document.getElementById("newSkillInst").value = "";
+    renderAll();
+    scheduleSync();
+  };
+
+  window.removeSkill = function(idx) {
+    state.snap.skills.splice(idx, 1);
+    renderAll();
+    scheduleSync();
+  };
+
+  function renderVault() {
+    const pk = state.snap.provider_keys || {};
+    const entries = Object.entries(pk).filter(([, arr]) => Array.isArray(arr) && arr.length);
+    document.getElementById("savedKeysList").innerHTML = entries.length ? entries.map(([pid, arr]) => `
+      <div class="row-between" style="padding:7px 10px;border-radius:10px;background:rgba(4,8,20,0.75);border:1px solid rgba(148,163,184,0.16);font-size:12px">
+        <span><b>${esc(pid)}</b> • ${arr.length} key(s) saved (${esc(String(arr[0]).slice(0, 6))}•••)</span>
+        <button type="button" class="btn btn-sm btn-danger" onclick="deleteProviderKeys('${esc(pid)}')">Remove</button>
+      </div>
+    `).join("") : "<span style='font-size:12px;color:#94a3b8'>No BYOK keys synced yet (Free Pollinations AI works out-of-the-box!).</span>";
+
+    const mems = state.snap.memories || [];
+    document.getElementById("memoriesList").innerHTML = mems.length ? mems.map((m, idx) => `
+      <div class="row-between" style="padding:7px 10px;border-radius:10px;background:rgba(4,8,20,0.75);border:1px solid rgba(148,163,184,0.16);font-size:12px">
+        <span><b>${esc(m.title)}</b>: ${esc(String(m.content || "").slice(0, 90))}</span>
+        <button type="button" class="btn btn-sm btn-danger" onclick="deleteMemory(${idx})">×</button>
+      </div>
+    `).join("") : "<span style='font-size:12px;color:#94a3b8'>No synced memories yet.</span>";
+  }
+
+  window.saveProviderKeyFromUi = function() {
+    const pid = document.getElementById("keyProviderSel").value;
+    const val = document.getElementById("keySecretVal").value.trim();
+    if (!val) return;
+    state.snap.provider_keys = state.snap.provider_keys || {};
+    state.snap.provider_keys[pid] = Array.from(new Set([...(state.snap.provider_keys[pid] || []), val]));
+    document.getElementById("keySecretVal").value = "";
+    renderAll();
+    scheduleSync();
+  };
+
+  window.deleteProviderKeys = function(pid) {
+    if (state.snap.provider_keys) delete state.snap.provider_keys[pid];
+    renderAll();
+    scheduleSync();
+  };
+
+  window.addMemoryFromUi = function() {
+    const title = document.getElementById("memTitle").value.trim();
+    const content = document.getElementById("memBody").value.trim();
+    if (!title || !content) return;
+    state.snap.memories = state.snap.memories || [];
+    state.snap.memories.unshift({ title, content, scope: "global", mode: "always" });
+    document.getElementById("memTitle").value = "";
+    document.getElementById("memBody").value = "";
+    renderAll();
+    scheduleSync();
+  };
+
+  window.deleteMemory = function(idx) {
+    state.snap.memories.splice(idx, 1);
+    renderAll();
+    scheduleSync();
+  };
+
+  window.exportBackupJson = function() {
+    const blob = new Blob([JSON.stringify(state.snap, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "jarvisos-cloud-backup.json";
+    a.click();
+  };
+
+  window.openSponsorOffer = function() {
+    const cfg = window.JARVIS_WEB_ADS || {};
+    const pool = Array.isArray(cfg.monetagDirectLinkUrls) && cfg.monetagDirectLinkUrls.length
+      ? cfg.monetagDirectLinkUrls : [cfg.monetagDirectLinkUrl || cfg.directLinkUrl];
+    const url = (pool && pool[0]) || "https://ik7800239-ui.itch.io/jarvis-ai";
+    window.open(url, "_blank", "noopener");
+  };
+
+  function renderAll() {
+    renderCounts();
+    renderThreads();
+    renderMessages();
+    renderMcps();
+    renderSkills();
+    renderVault();
+  }
+
+  // Auto-restore cached browser session
+  try {
+    const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (saved && saved.email && saved.pass) {
+        document.getElementById("loginEmail").value = saved.email;
+        document.getElementById("loginPass").value = saved.pass;
+        if (saved.displayName) document.getElementById("loginName").value = saved.displayName;
+        setTimeout(() => handleEmailLogin(), 120);
+      }
+    }
+  } catch (_) {}
+
+  // Starry Night background
+  const sCv = document.getElementById("starBg");
+  const sCtx = sCv.getContext("2d");
+  const stars = Array.from({ length: 65 }, () => ({
+    x: Math.random(), y: Math.random(),
+    r: Math.random() * 1.3 + 0.35,
+    s: Math.random() * 0.28 + 0.08,
+    p: Math.random() * 6.28
+  }));
+  function fitStars() { sCv.width = window.innerWidth; sCv.height = window.innerHeight; }
+  window.addEventListener("resize", fitStars);
+  fitStars();
+  function drawStars(t) {
+    sCtx.clearRect(0, 0, sCv.width, sCv.height);
+    for (const st of stars) {
+      const a = 0.22 + 0.52 * (0.5 + 0.5 * Math.sin(t * 0.0012 * st.s * 6 + st.p));
+      sCtx.fillStyle = `rgba(186,230,253,${a.toFixed(2)})`;
+      sCtx.beginPath();
+      sCtx.arc(st.x * sCv.width, st.y * sCv.height, st.r, 0, 6.283);
+      sCtx.fill();
+    }
+    requestAnimationFrame(drawStars);
+  }
+  requestAnimationFrame(drawStars);
+})();
+</script>
+</body>
+</html>

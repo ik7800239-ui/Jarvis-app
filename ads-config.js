@@ -4,18 +4,18 @@
  * Also parsed dynamically by JARVIS AI & JarvisOS Android LevelPlayAdsManager for Sponsor Fallback.
  */
 window.JARVIS_WEB_ADS = {
-  // App & Release Metadata (Dual-App Portal + Linux .deb)
-  apkVersion: "6.8.0",
-  apkSize: "13.0 MB",
-  apkUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.8.1/Jarvis-v6.8.0.apk",
-  jarvisOsVersion: "7.9.4",
-  jarvisOsSize: "4.5 MB",
-  jarvisOsApkUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.8.1/JarvisOS-v7.9.4.apk",
-  linuxDebVersion: "1.2.5",
-  linuxDebSize: "367 KB",
-  linuxDebUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v6.8.1/jarvis-os_1.2.5_all.deb",
+  // App & Release Metadata (Dual-App Portal + Web App + Linux .deb)
+  apkVersion: "6.9.6",
+  apkSize: "22.6 MB",
+  apkUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v8.3.5/Jarvis-AI-v6.9.6.apk",
+  jarvisOsVersion: "8.3.5",
+  jarvisOsSize: "15.7 MB",
+  jarvisOsApkUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v8.3.5/JarvisOS-v8.3.5.apk",
+  linuxDebVersion: "1.2.19",
+  linuxDebSize: "2.1 MB",
+  linuxDebUrl: "https://github.com/ik7800239-ui/Jarvis-app/releases/download/v8.3.5/jarvis-os_1.2.19_all.deb",
   itchUrl: "https://ik7800239-ui.itch.io/jarvis-ai",
-  releaseTag: "v6.8.1",
+  releaseTag: "v8.3.5",
   commentsRepo: "ik7800239-ui/Jarvis-app",
   commentsIssueNumber: 1,
   downloadCountdownSec: 5,
