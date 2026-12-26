@@ -423,7 +423,11 @@
   const PBKDF2_ITERS = 32000;
   const LOCAL_CACHE_KEY = "jarvisos_cloud_session_v1";
 
-  const CURATED_MCPS = [
+    const CURATED_MCPS = [
+    { id: "ootto", name: "Ootto Instagram & Marketing MCP (OAuth)", command_or_url: "https://mcp.ootto.ai/mcp", auth_type: "mcp_oauth" },
+    { id: "meta_official", name: "Meta Official Social & Dev MCP (OAuth)", command_or_url: "https://mcp.facebook.com/devtools", auth_type: "mcp_oauth" },
+    { id: "composio_rube", name: "Composio / Rube MCP (FB, IG & 500+ Apps)", command_or_url: "https://connect.composio.dev/mcp", auth_type: "mcp_oauth" },
+    { id: "adweave_meta", name: "AdWeave Meta / FB & Insta Ads MCP (OAuth)", command_or_url: "https://mcp.adweave.ai/meta-ads-mcp", auth_type: "mcp_oauth" },
     { id: "monetag", name: "Monetag Official MCP (Web/TG/Publisher)", command_or_url: "https://mcp.monetag.com", auth_type: "oauth_or_token" },
     { id: "canva", name: "Canva Design Studio MCP", command_or_url: "https://mcp.canva.com/mcp", auth_type: "oauth_or_token" },
     { id: "github", name: "GitHub Official MCP", command_or_url: "https://api.githubcopilot.com/mcp/", auth_type: "oauth_or_token" },
@@ -1001,6 +1005,10 @@
     const low = String(text || "").toLowerCase();
     const activated = [];
     const kws = [
+      { id: "ootto", trig: ["ootto", "ooto", "otto", "instagram", "insta", "reel", "reels"] },
+      { id: "meta_official", trig: ["meta", "facebook", "fb", "pages", "page"] },
+      { id: "composio_rube", trig: ["rube", "composio", "instagram", "facebook"] },
+      { id: "adweave_meta", trig: ["meta", "ads", "adweave"] },
       { id: "monetag", trig: ["monetag", "ad", "ads", "monetization", "vignette", "banner"] },
       { id: "canva", trig: ["canva", "thumbnail", "poster", "design"] },
       { id: "github", trig: ["github", "git", "repo", "commit", "branch"] },
