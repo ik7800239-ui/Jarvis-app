@@ -324,9 +324,14 @@
           <div class="row-between">
             <div>
               <h3>Synced MCP Servers &amp; OAuth / Tokens</h3>
-              <p>Every MCP toggled or added here syncs cleanly with your Android JarvisOS &amp; Linux <code>.deb</code> workspace.</p>
+              <p>Every MCP toggled, cloned, or connected here syncs cleanly with your Android JarvisOS &amp; Linux <code>.deb</code> workspace.</p>
             </div>
-            <input class="field" id="mcpSearch" style="width:240px;margin:0" placeholder="Search synced or curated MCPs..." oninput="renderMcps()" />
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <button type="button" class="btn btn-sm" id="btnWebDailyFree" onclick="toggleWebDailyFreeFilter()">⚡ Daily Free Only</button>
+              <button type="button" class="btn btn-sm btn-em" onclick="selectAllWebDailyFree()">Select Daily-Free Pack</button>
+              <button type="button" class="btn btn-sm btn-primary" id="btnWebBatchConnect" onclick="connectSelectedWebMcps()">⚡ Connect Selected (0)</button>
+              <input class="field" id="mcpSearch" style="width:220px;margin:0" placeholder="Search synced or curated MCPs..." oninput="renderMcps()" />
+            </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
             <input class="field" id="newMcpName" style="flex:1;min-width:140px;margin:0" placeholder="Custom MCP Name (e.g. Monetag Studio)" />
@@ -349,7 +354,7 @@
           <div class="row-between">
             <div>
               <h3>Active Cloud Skills, Plugins &amp; OpenMontage</h3>
-              <p>JarvisOS v8.3.5 + .deb v1.2.19 ships <b>13,997+</b> indexed Skills, Plugins &amp; Agents across <b>22</b> top GitHub repos (<code>OpenMontage</code>, <code>monetag-tg-sdk</code>, <code>awesome-openclaw-skills</code>, <code>ECC</code>, <code>claude-plugins-official</code>). Attach packs below to sync straight to your phone &amp; PC!</p>
+              <p>JarvisOS v8.4.1 + .deb v1.2.25 ships <b>13,997+</b> indexed Skills, Plugins &amp; Agents across <b>22</b> top GitHub repos (<code>OpenMontage</code>, <code>monetag-tg-sdk</code>, <code>awesome-openclaw-skills</code>, <code>ECC</code>, <code>claude-plugins-official</code>). Attach packs below to sync straight to your phone &amp; PC!</p>
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
@@ -424,6 +429,11 @@
   const LOCAL_CACHE_KEY = "jarvisos_cloud_session_v1";
 
     const CURATED_MCPS = [
+    { id: "pixverse", name: "PixVerse V7 Video MCP (Daily Free Credits)", command_or_url: "https://app-api.pixverse.ai/opanapi/mcp", auth_type: "oauth_or_token", pricing_tier: "daily_free" },
+    { id: "pollinations_hosted", name: "Pollinations Hosted AI MCP (Daily Free Pollen)", command_or_url: "https://gen.pollinations.ai/mcp/pollinations", auth_type: "mcp_oauth", pricing_tier: "daily_free" },
+    { id: "pollinations_ffmpeg", name: "Pollinations Cloud FFmpeg MCP (Daily Free Pollen)", command_or_url: "https://gen.pollinations.ai/mcp/ffmpeg", auth_type: "mcp_oauth", pricing_tier: "daily_free" },
+    { id: "openvideogen", name: "OpenVideoGenerator MCP (Kling/Hailuo/Luma — Free)", command_or_url: "https://openvideogenerator.com/api/mcp", auth_type: "oauth_or_token", pricing_tier: "daily_free" },
+    { id: "huggingface", name: "HuggingFace Hub & Spaces MCP (OAuth / Token)", command_or_url: "https://huggingface.co/mcp", auth_type: "mcp_oauth", pricing_tier: "daily_free" },
     { id: "ootto", name: "Ootto Instagram & Marketing MCP (OAuth)", command_or_url: "https://mcp.ootto.ai/mcp", auth_type: "mcp_oauth" },
     { id: "meta_official", name: "Meta Official Social & Dev MCP (OAuth)", command_or_url: "https://mcp.facebook.com/devtools", auth_type: "mcp_oauth" },
     { id: "composio_rube", name: "Composio / Rube MCP (FB, IG & 500+ Apps)", command_or_url: "https://connect.composio.dev/mcp", auth_type: "mcp_oauth" },
@@ -434,13 +444,13 @@
     { id: "vercel", name: "Vercel Deploy MCP", command_or_url: "https://mcp.vercel.com", auth_type: "oauth_or_token" },
     { id: "cloudflare", name: "Cloudflare Workers MCP", command_or_url: "https://bindings.mcp.cloudflare.com/mcp", auth_type: "oauth_or_token" },
     { id: "supabase", name: "Supabase Database MCP", command_or_url: "https://mcp.supabase.com/mcp", auth_type: "oauth_or_token" },
-    { id: "hfspace_video", name: "HF ZeroGPU Video & FLUX (@llmindset/mcp-hfspace — Free)", command_or_url: "npx -y @llmindset/mcp-hfspace --work-dir=/sdcard/Download zerogpu-aoti/wan2-2-fp8da-aoti-faster multimodalart/wan2-1-fast Lightricks/ltx-video-distilled zai-org/CogVideoX-2B-Space black-forest-labs/FLUX.1-schnell", auth_type: "none" },
-    { id: "heygen", name: "HeyGen AI Avatar Video MCP v1 (OAuth · Free Tier)", command_or_url: "https://mcp.heygen.com/mcp/v1", auth_type: "mcp_oauth" },
-    { id: "invideo", name: "InVideo AI Video & Editor MCP (OAuth · Free Credits)", command_or_url: "https://mcp.invideo.io/mcp", auth_type: "mcp_oauth" },
-    { id: "varg", name: "Varg AI Multi-Model Video MCP (OAuth — Kling/Veo/Seedance)", command_or_url: "https://mcp.varg.ai/mcp", auth_type: "mcp_oauth" },
-    { id: "varg_skills", name: "Varg Video Skills & FFmpeg Recipes (Zero-Auth Free)", command_or_url: "https://api.varg.ai/v2/skills/mcp", auth_type: "none" },
-    { id: "ghostviral", name: "GhostViral Faceless Reels & Shorts MCP (OAuth)", command_or_url: "https://ghostviralai.com/mcp", auth_type: "mcp_oauth" },
-    { id: "pictory", name: "Pictory Script-to-Video MCP (OAuth · Free Trial)", command_or_url: "https://mcp.pictory.ai/mcp", auth_type: "mcp_oauth" },
+    { id: "hfspace_video", name: "HF ZeroGPU Video & FLUX (@llmindset/mcp-hfspace — Free)", command_or_url: "npx -y @llmindset/mcp-hfspace --work-dir=/sdcard/Download zerogpu-aoti/wan2-2-fp8da-aoti-faster multimodalart/wan2-1-fast Lightricks/ltx-video-distilled zai-org/CogVideoX-2B-Space black-forest-labs/FLUX.1-schnell", auth_type: "none", pricing_tier: "daily_free" },
+    { id: "heygen", name: "HeyGen AI Avatar Video MCP v1 (OAuth · Free Tier)", command_or_url: "https://mcp.heygen.com/mcp/v1", auth_type: "mcp_oauth", pricing_tier: "daily_free" },
+    { id: "invideo", name: "InVideo AI Video & Editor MCP (OAuth · Free Credits)", command_or_url: "https://mcp.invideo.io/mcp", auth_type: "mcp_oauth", pricing_tier: "daily_free" },
+    { id: "varg", name: "Varg AI Multi-Model Video MCP (OAuth — Kling/Veo/Seedance)", command_or_url: "https://mcp.varg.ai/mcp", auth_type: "mcp_oauth", pricing_tier: "daily_free" },
+    { id: "varg_skills", name: "Varg Video Skills & FFmpeg Recipes (Zero-Auth Free)", command_or_url: "https://api.varg.ai/v2/skills/mcp", auth_type: "none", pricing_tier: "daily_free" },
+    { id: "ghostviral", name: "GhostViral Faceless Reels & Shorts MCP (OAuth)", command_or_url: "https://ghostviralai.com/mcp", auth_type: "mcp_oauth", pricing_tier: "daily_free" },
+    { id: "pictory", name: "Pictory Script-to-Video MCP (OAuth · Free Trial)", command_or_url: "https://mcp.pictory.ai/mcp", auth_type: "mcp_oauth", pricing_tier: "daily_free" },
     { id: "fal_video", name: "fal.ai Video & Image MCP", command_or_url: "https://mcp.fal.ai/mcp-relay", auth_type: "oauth_or_token" },
     { id: "elevenlabs", name: "ElevenLabs Voice & Audio MCP", command_or_url: "https://api.elevenlabs.io/v1/mcp", auth_type: "oauth_or_token" },
     { id: "figma", name: "Figma Design MCP", command_or_url: "https://mcp.figma.com/mcp", auth_type: "oauth_or_token" },
@@ -1155,6 +1165,78 @@
     scheduleSync();
   };
 
+  window._webSelMcps = window._webSelMcps || new Set();
+  window._webDailyFreeOnly = !!window._webDailyFreeOnly;
+
+  window.toggleWebDailyFreeFilter = function() {
+    window._webDailyFreeOnly = !window._webDailyFreeOnly;
+    const b = document.getElementById("btnWebDailyFree");
+    if (b) b.className = "btn btn-sm " + (window._webDailyFreeOnly ? "btn-indigo" : "");
+    renderMcps();
+  };
+
+  window.toggleWebMcpSelect = function(id, checked) {
+    window._webSelMcps = window._webSelMcps || new Set();
+    if (checked) window._webSelMcps.add(id);
+    else window._webSelMcps.delete(id);
+    const b = document.getElementById("btnWebBatchConnect");
+    if (b) b.textContent = "⚡ Connect Selected (" + window._webSelMcps.size + ")";
+  };
+
+  window.selectAllWebDailyFree = function() {
+    window._webSelMcps = window._webSelMcps || new Set();
+    CURATED_MCPS.filter(c => c.pricing_tier === "daily_free").forEach(c => window._webSelMcps.add(c.id));
+    renderMcps();
+  };
+
+  window.connectSelectedWebMcps = function() {
+    const ids = Array.from(window._webSelMcps || []);
+    if (!ids.length) return;
+    state.snap.mcp_states = state.snap.mcp_states || [];
+    ids.forEach(id => {
+      const base = CURATED_MCPS.find(c => c.id === id) || { id, name: id, transport: "http", command_or_url: "", auth_type: "oauth_or_token" };
+      const idx = state.snap.mcp_states.findIndex(m => m.id === id);
+      if (idx >= 0) state.snap.mcp_states[idx].enabled = true;
+      else state.snap.mcp_states.push({ ...base, transport: (base.command_or_url || "").startsWith("http") ? "http" : "stdio", enabled: true, token: "", custom: false });
+      probeMcpUrl(id);
+    });
+    renderAll();
+    scheduleSync();
+  };
+
+  window.cloneWebMcp = function(id) {
+    const list = state.snap.mcp_states || [];
+    const src = list.find(m => m.id === id) || CURATED_MCPS.find(c => c.id === id);
+    if (!src) return;
+    const label = prompt("Optional label for extra " + (src.name || id) + " account:", "Account 2");
+    if (label === null) return;
+    const baseId = id.replace(/__acc\d+$/, "");
+    let n = 2;
+    while (list.some(m => m.id === baseId + "__acc" + n)) n++;
+    const newId = baseId + "__acc" + n;
+    state.snap.mcp_states.unshift({
+      ...src,
+      id: newId,
+      name: (src.name || baseId) + " [" + (label.trim() || ("Account " + n)) + "]",
+      enabled: true,
+      token: "",
+      custom: true
+    });
+    renderAll();
+    scheduleSync();
+  };
+
+  window.disconnectWebMcp = function(id) {
+    state.snap.mcp_states = state.snap.mcp_states || [];
+    const idx = state.snap.mcp_states.findIndex(m => m.id === id);
+    if (idx >= 0) {
+      state.snap.mcp_states[idx].token = "";
+      state.snap.mcp_states[idx].enabled = false;
+    }
+    renderAll();
+    scheduleSync();
+  };
+
   window.renderMcps = function() {
     const q = (document.getElementById("mcpSearch").value || "").trim().toLowerCase();
     const map = new Map();
@@ -1164,22 +1246,35 @@
       const prev = map.get(m.id) || {};
       map.set(m.id, { ...prev, ...m });
     });
-    const list = Array.from(map.values()).filter(m =>
-      !q || (m.name + " " + m.id + " " + (m.command_or_url || "")).toLowerCase().includes(q)
-    );
+    const list = Array.from(map.values()).filter(m => {
+      if (window._webDailyFreeOnly && m.pricing_tier !== "daily_free") return false;
+      return !q || (m.name + " " + m.id + " " + (m.command_or_url || "")).toLowerCase().includes(q);
+    });
+    const b = document.getElementById("btnWebBatchConnect");
+    if (b) b.textContent = "⚡ Connect Selected (" + (window._webSelMcps ? window._webSelMcps.size : 0) + ")";
     document.getElementById("mcpGrid").innerHTML = list.map(m => {
       const hasTok = Boolean(m.token);
+      const isAuth = m.auth_type && m.auth_type !== "none";
+      const ready = (!isAuth && m.enabled) || hasTok;
+      const pillCls = hasTok ? "ok" : (isAuth ? "warn" : (ready ? "ok" : ""));
+      const pillTxt = hasTok ? "Connected · Token Saved ✓" : (isAuth ? "Not Connected (Token/OAuth)" : (m.enabled ? "Free Ready ✓" : "Zero-Auth Free"));
+      const sel = window._webSelMcps && window._webSelMcps.has(m.id);
       return `<div class="card">
         <div class="row-between">
-          <h3>${esc(m.name || m.id)}</h3>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;min-width:0">
+            <input type="checkbox" ${sel ? "checked" : ""} onchange="toggleWebMcpSelect('${esc(m.id)}',this.checked)" />
+            <h3 style="margin:0">${esc(m.name || m.id)}</h3>
+          </label>
           <button type="button" class="btn btn-sm ${m.enabled ? "btn-em" : ""}" onclick="toggleMcp('${esc(m.id)}')">${m.enabled ? "Enabled ✓" : "Enable"}</button>
         </div>
         <p style="word-break:break-all">${esc(m.command_or_url || "built-in/stdio")}</p>
-        <div class="row-between">
-          <span class="pill ${hasTok ? "ok" : ""}">${hasTok ? "Token Saved ✓" : "OAuth / Token Optional"}</span>
-          <div style="display:flex;gap:6px">
-            <button type="button" class="btn btn-sm" onclick="setMcpTokenPrompt('${esc(m.id)}')">Set Token</button>
-            <button type="button" class="btn btn-sm" onclick="probeMcpUrl('${esc(m.id)}')">Probe</button>
+        <div class="row-between" style="flex-wrap:wrap;gap:6px">
+          <span class="pill ${pillCls}">${pillTxt}${m.pricing_tier === "daily_free" ? " • Daily Free" : ""}</span>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <button type="button" class="btn btn-sm btn-indigo" onclick="probeMcpUrl('${esc(m.id)}')">${(ready || hasTok) ? "Reconnect" : "Probe"}</button>
+            <button type="button" class="btn btn-sm" onclick="setMcpTokenPrompt('${esc(m.id)}')">${hasTok ? "Switch Token" : "Set Token"}</button>
+            <button type="button" class="btn btn-sm" onclick="cloneWebMcp('${esc(m.id)}')">+ Add Account</button>
+            ${(hasTok || m.enabled) ? `<button type="button" class="btn btn-sm btn-danger" onclick="disconnectWebMcp('${esc(m.id)}')">Disconnect</button>` : ""}
           </div>
         </div>
         <div id="probe_${esc(m.id)}" style="font-size:11px;color:#67e8f9"></div>
