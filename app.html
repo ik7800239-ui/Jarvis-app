@@ -200,6 +200,17 @@
   }
 
   .mobile-only { display: none; }
+  .design-picker-wrap {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px; margin: 10px 0 4px;
+  }
+  .design-opt-card {
+    background: rgba(13, 20, 42, 0.94); border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 13px; padding: 10px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .design-opt-card.selected { border-color: #10b981; box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.5); }
+  .design-opt-frame { width: 100%; height: 135px; border: 1px solid rgba(148,163,184,0.2); border-radius: 9px; background: #020617; }
+  .swatch-dot { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); display: inline-block; }
   @media (max-width: 780px) {
     .chat-sidebar {
       position: fixed; left: 0; top: 96px; bottom: 0; z-index: 30;
@@ -323,24 +334,26 @@
         <div class="card">
           <div class="row-between">
             <div>
-              <h3>Synced MCP Servers &amp; OAuth / Tokens</h3>
-              <p>Every MCP toggled, cloned, or connected here syncs cleanly with your Android JarvisOS &amp; Linux <code>.deb</code> workspace.</p>
+              <h3>Synced MCP Servers &amp; 1,000,000+ Live Universe</h3>
+              <p>26,888+ Offline MCPs + Live discovery across Official MCP, HF 500k+ Spaces &amp; 1M+ Models, GitHub 64k+, npm 3M+ — syncs cleanly with Android JarvisOS &amp; Linux <code>.deb</code>.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
               <button type="button" class="btn btn-sm" id="btnWebDailyFree" onclick="toggleWebDailyFreeFilter()">⚡ Daily Free Only</button>
               <button type="button" class="btn btn-sm btn-em" onclick="selectAllWebDailyFree()">Select Daily-Free Pack</button>
               <button type="button" class="btn btn-sm btn-primary" id="btnWebBatchConnect" onclick="connectSelectedWebMcps()">⚡ Connect Selected (0)</button>
-              <input class="field" id="mcpSearch" style="width:220px;margin:0" placeholder="Search synced or curated MCPs..." oninput="renderMcps()" />
+              <input class="field" id="mcpSearch" style="width:210px;margin:0" placeholder="Search MCPs..." oninput="renderMcps()" />
+              <button type="button" class="btn btn-sm btn-indigo" onclick="searchWebLiveUniverse()">🌐 Search 1M+ Live</button>
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
-            <input class="field" id="newMcpName" style="flex:1;min-width:140px;margin:0" placeholder="Custom MCP Name (e.g. Monetag Studio)" />
-            <input class="field" id="newMcpUrl" style="flex:2;min-width:200px;margin:0" placeholder="https://mcp.example.com/mcp" />
+            <input class="field" id="newMcpName" style="flex:1;min-width:140px;margin:0" placeholder="Custom MCP / OpenAPI Name" />
+            <input class="field" id="newMcpUrl" style="flex:2;min-width:200px;margin:0" placeholder="https://mcp.../mcp, openapi://https://..., or hfmodel://owner/model" />
             <input class="field" id="newMcpTok" type="password" style="flex:1;min-width:140px;margin:0" placeholder="Bearer / API Token (optional)" />
             <button type="button" class="btn btn-primary" onclick="addCustomMcp()">+ Add &amp; Sync MCP</button>
           </div>
         </div>
 
+        <div id="webLiveMcpBox"></div>
         <div id="mcpGrid" class="grid"></div>
       </div>
     </div>
@@ -354,7 +367,7 @@
           <div class="row-between">
             <div>
               <h3>Active Cloud Skills, Plugins &amp; OpenMontage</h3>
-              <p>JarvisOS v8.4.1 + .deb v1.2.25 ships <b>13,997+</b> indexed Skills, Plugins &amp; Agents across <b>22</b> top GitHub repos (<code>OpenMontage</code>, <code>monetag-tg-sdk</code>, <code>awesome-openclaw-skills</code>, <code>ECC</code>, <code>claude-plugins-official</code>). Attach packs below to sync straight to your phone &amp; PC!</p>
+              <p>JarvisOS v8.4.2 + .deb v1.2.26 ships <b>26,888+</b> offline MCPs + <b>1,000,000+</b> live discovery + <b>13,997+</b> Skills across <b>22</b> top GitHub repos (<code>OpenMontage</code>, <code>monetag-tg-sdk</code>, <code>awesome-openclaw-skills</code>, <code>ECC</code>, <code>claude-plugins-official</code>).</p>
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
@@ -429,7 +442,7 @@
   const LOCAL_CACHE_KEY = "jarvisos_cloud_session_v1";
 
     const CURATED_MCPS = [
-    { id: "pixverse", name: "PixVerse V7 Video MCP (Daily Free Credits)", command_or_url: "https://app-api.pixverse.ai/opanapi/mcp", auth_type: "oauth_or_token", pricing_tier: "daily_free" },
+    { id: "pixverse", name: "PixVerse V7 Video MCP (OAuth · Daily Free)", command_or_url: "https://mcp.pixverse.ai/mcp", auth_type: "mcp_oauth", pricing_tier: "daily_free" },
     { id: "pollinations_hosted", name: "Pollinations Hosted AI MCP (Daily Free Pollen)", command_or_url: "https://gen.pollinations.ai/mcp/pollinations", auth_type: "mcp_oauth", pricing_tier: "daily_free" },
     { id: "pollinations_ffmpeg", name: "Pollinations Cloud FFmpeg MCP (Daily Free Pollen)", command_or_url: "https://gen.pollinations.ai/mcp/ffmpeg", auth_type: "mcp_oauth", pricing_tier: "daily_free" },
     { id: "openvideogen", name: "OpenVideoGenerator MCP (Kling/Hailuo/Luma — Free)", command_or_url: "https://openvideogenerator.com/api/mcp", auth_type: "oauth_or_token", pricing_tier: "daily_free" },
@@ -835,8 +848,57 @@
     document.getElementById("cntSkills").textContent = (state.snap.skills || []).filter(s => s.enabled !== 0).length;
   }
 
+  function extractWebDesignBlocks(rawTxt, outOpts) {
+    let s = String(rawTxt || "");
+    const marker = "[JARVIS_DESIGN:";
+    let idx = s.indexOf(marker);
+    while (idx !== -1) {
+      let start = idx + marker.length;
+      while (start < s.length && /\s/.test(s[start])) start++;
+      if (s[start] !== "[" && s[start] !== "{") break;
+      let depth = 0, inStr = false, escC = false, end = -1;
+      for (let i = start; i < s.length; i++) {
+        const c = s[i];
+        if (escC) { escC = false; continue; }
+        if (c === "\\") { escC = true; continue; }
+        if (c === "\"") { inStr = !inStr; continue; }
+        if (inStr) continue;
+        if (c === "{" || c === "[") depth++;
+        else if (c === "}" || c === "]") { depth--; if (depth === 0) { end = i + 1; break; } }
+      }
+      if (end === -1) break;
+      let cb = end;
+      while (cb < s.length && /\s/.test(s[cb])) cb++;
+      if (s[cb] === "]") cb++;
+      try {
+        const parsed = JSON.parse(s.slice(start, end));
+        if (Array.isArray(parsed)) parsed.forEach(x => x && typeof x === "object" && outOpts.push(x));
+        else if (parsed && typeof parsed === "object") outOpts.push(parsed);
+      } catch (_) {}
+      s = (s.slice(0, idx) + s.slice(cb)).trim();
+      idx = s.indexOf(marker);
+    }
+    return s;
+  }
+
+  window._webDesignStore = window._webDesignStore || {};
+  window.chooseWebDesign = function(key, idx) {
+    const opts = window._webDesignStore[key] || [];
+    const opt = opts[idx];
+    if (!opt) return;
+    const wrap = document.getElementById(key);
+    if (wrap) wrap.querySelectorAll(".design-opt-card").forEach((c, i) => c.classList.toggle("selected", i === idx));
+    const inp = document.getElementById("chatInput");
+    if (inp) {
+      inp.value = "Selected Design Option #" + (idx + 1) + ": " + (opt.title || "Custom") + " — " + (opt.prompt_patch || opt.summary || "Apply this design.");
+      sendChatMessage();
+    }
+  };
+
   function formatMsgHtml(txt) {
-  let s = esc(txt);
+  const designOpts = [];
+  let rawClean = extractWebDesignBlocks(txt, designOpts);
+  let s = esc(rawClean);
   const inlineVideos = [];
   s = s.replace(/(https?:\/\/[^\s<"']+\.(?:mp4|webm|mov|m4v)(?:\?[^\s<"']*)?)/gi, (u) => {
     const clean = u.replace(/[.,;:!?)]+$/, "");
@@ -847,6 +909,21 @@
   s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
   s = s.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
   s = s.replace(/\n/g, "<br/>");
+  if (designOpts.length) {
+    const dk = "wdp_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+    window._webDesignStore[dk] = designOpts;
+    s += `<div class="design-picker-wrap" id="${dk}">` + designOpts.map((opt, idx) => {
+      const pal = Array.isArray(opt.palette) ? opt.palette.slice(0, 5).map(c => `<span class="swatch-dot" style="background:${esc(c)}"></span>`).join("") : "";
+      const prev = opt.preview_html ? `<iframe class="design-opt-frame" sandbox="" srcdoc="${esc(opt.preview_html)}"></iframe>` : "";
+      return `<div class="design-opt-card">
+        <div class="row-between"><b style="font-size:13px">${esc(opt.title || ("Design #" + (idx + 1)))}</b><span class="pill" style="font-size:10px">${esc(opt.tag || "Option")}</span></div>
+        ${pal ? `<div style="display:flex;gap:5px">${pal}</div>` : ""}
+        ${prev}
+        ${opt.summary ? `<div style="font-size:11.5px;color:#94a3b8">${esc(opt.summary)}</div>` : ""}
+        <button type="button" class="btn btn-sm btn-primary" onclick="chooseWebDesign('${dk}',${idx})">✓ Choose This Design</button>
+      </div>`;
+    }).join("") + `</div>`;
+  }
   if (inlineVideos.length) {
     s += inlineVideos.map(vu => `<div style="margin-top:8px"><video controls playsinline preload="metadata" style="width:100%;max-height:340px;border-radius:12px;background:#000" src="${vu}"></video></div>`).join("");
   }
@@ -960,7 +1037,7 @@
     const activeSkills = (state.snap.skills || []).filter(s => s.enabled !== 0).map(s => s.name + ": " + (s.description || s.instructions || "").slice(0, 90)).slice(0, 8);
     const memLines = (state.snap.memories || []).map(m => "- " + m.title + ": " + m.content).slice(0, 6);
     const sys = [
-      "You are JarvisOS Web Cloud assistant for " + state.email + ". Reply concisely in natural Hinglish/English matching the user's tone.",
+      "You are JarvisOS Web Cloud assistant for " + state.email + ". Reply concisely in natural Hinglish/English matching the user's tone. When the user asks for UI, website, poster, logo, thumbnail, or design options, include `[JARVIS_DESIGN:[{\"id\":\"opt1\",\"title\":\"Name\",\"tag\":\"Style\",\"palette\":[\"#HEX1\",\"#HEX2\"],\"summary\":\"...\",\"preview_html\":\"<div>...</div>\",\"prompt_patch\":\"...\"}]]` with 2-3 visual options so the user can choose interactively.",
       activeMcps.length ? ("Enabled Cloud MCPs: " + activeMcps.join(", ")) : "",
       activeSkills.length ? ("Active Skills:\n" + activeSkills.join("\n")) : "",
       memLines.length ? ("User Memories:\n" + memLines.join("\n")) : ""
@@ -1233,6 +1310,88 @@
       state.snap.mcp_states[idx].token = "";
       state.snap.mcp_states[idx].enabled = false;
     }
+    renderAll();
+    scheduleSync();
+  };
+
+  window._webLiveItems = [];
+  window.searchWebLiveUniverse = async function() {
+    const q = (document.getElementById("mcpSearch").value || "").trim();
+    const box = document.getElementById("webLiveMcpBox");
+    if (!box) return;
+    box.innerHTML = `<div class="card" style="color:#67e8f9">🌐 Querying 1,000,000+ Live Universe (Official MCP, HF Spaces &amp; Models, GitHub 64k+, npm 3M+)${q ? " for \"" + esc(q) + "\"" : ""}…</div>`;
+    const encQ = encodeURIComponent(q);
+    const out = [];
+    const seen = new Set();
+    const pushItem = (it) => {
+      const k = String(it.command_or_url || "").toLowerCase();
+      if (k && !seen.has(k)) { seen.add(k); out.push(it); }
+    };
+    const jobs = [
+      fetch("https://registry.modelcontextprotocol.io/v0.1/servers?limit=12" + (q ? ("&search=" + encQ) : ""))
+        .then(r => r.json()).then(d => {
+          (d.servers || []).forEach(row => {
+            const s = (row && row.server) ? row.server : row;
+            if (!s) return;
+            const ru = ((s.remotes || []).find(rm => rm && String(rm.url || "").startsWith("http")) || {}).url || "";
+            const pk = (s.packages || [])[0] || {};
+            const cmd = ru || (pk.identifier ? ((pk.registryType === "pypi" ? "uvx " : "npx -y ") + pk.identifier) : "");
+            if (cmd) pushItem({ name: s.title || s.name, transport: ru ? "http" : "stdio", command_or_url: cmd, source: "Official MCP", desc: s.description || s.name });
+          });
+        }).catch(() => {}),
+      fetch("https://huggingface.co/api/spaces?limit=10&sort=likes&direction=-1" + (q ? ("&search=" + encQ) : ""))
+        .then(r => r.json()).then(arr => {
+          if (Array.isArray(arr)) arr.forEach(sp => {
+            if (sp && sp.id) pushItem({ name: sp.id + " (HF Space MCP)", transport: "stdio", command_or_url: "npx -y @llmindset/mcp-hfspace " + sp.id, source: "HF Spaces (500k+)", desc: "[" + (sp.likes || 0) + "★ HF Space] Auto-wrapped via mcp-hfspace" });
+          });
+        }).catch(() => {}),
+      fetch("https://huggingface.co/api/models?limit=10&sort=downloads&direction=-1" + (q ? ("&search=" + encQ) : ""))
+        .then(r => r.json()).then(arr => {
+          if (Array.isArray(arr)) arr.forEach(md => {
+            if (md && md.id) pushItem({ name: md.id + " (HF Model)", transport: "http", command_or_url: "hfmodel://" + md.id, source: "HF Models (1M+)", desc: "[" + (md.pipeline_tag || "ai") + "] Direct HF Inference Router" });
+          });
+        }).catch(() => {}),
+      fetch("https://api.github.com/search/repositories?q=" + encodeURIComponent((q ? q + " " : "") + "topic:mcp-server") + "&sort=stars&per_page=10")
+        .then(r => r.json()).then(d => {
+          (d.items || []).forEach(it => {
+            if (it && it.full_name) {
+              const sl = it.full_name.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 36);
+              pushItem({ name: it.name + " (" + it.full_name + ")", transport: "stdio", command_or_url: "git clone --depth 1 https://github.com/" + it.full_name + " ~/.jarvis-tools/gh_" + sl, source: "GitHub MCP (64k+)", desc: "[" + (it.stargazers_count || 0) + "★] " + (it.description || it.full_name) });
+            }
+          });
+        }).catch(() => {}),
+      fetch("https://registry.npmjs.org/-/v1/search?text=" + encodeURIComponent((q || "mcp-server") + " mcp") + "&size=10")
+        .then(r => r.json()).then(d => {
+          (d.objects || []).forEach(o => {
+            const p = o && o.package;
+            if (p && p.name) pushItem({ name: p.name, transport: "stdio", command_or_url: "npx -y " + p.name, source: "npm Registry (3M+)", desc: p.description || p.name });
+          });
+        }).catch(() => {})
+    ];
+    await Promise.all(jobs);
+    window._webLiveItems = out;
+    if (!out.length) {
+      box.innerHTML = `<div class="card" style="color:#94a3b8">No live matches found. Try another keyword or add custom URL/OpenAPI spec above.</div>`;
+      return;
+    }
+    box.innerHTML = `<div class="card" style="margin-bottom:14px;border-color:rgba(56,189,248,0.45)">
+      <div class="row-between"><h3>🌐 Live 1M+ Universe (${out.length} matches)</h3><button type="button" class="btn btn-sm" onclick="document.getElementById('webLiveMcpBox').innerHTML=''">Close</button></div>
+      <div class="grid" style="margin-top:8px">${out.map((it, idx) => `
+        <div class="card" style="padding:10px">
+          <div class="row-between"><b>${esc(it.name)}</b><span class="pill">${esc(it.source)}</span></div>
+          <p style="font-size:11.5px;margin:4px 0">${esc(it.desc || "")}</p>
+          <div style="font-family:monospace;font-size:10.5px;color:#94a3b8;word-break:break-all;margin-bottom:6px">${esc(it.command_or_url)}</div>
+          <button type="button" class="btn btn-sm btn-primary" onclick="addWebLiveMcp(${idx})">+ Add &amp; Sync</button>
+        </div>`).join("")}</div>
+    </div>`;
+  };
+
+  window.addWebLiveMcp = function(idx) {
+    const it = (window._webLiveItems || [])[idx];
+    if (!it) return;
+    const id = "mcp_" + String(it.name || "live").toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 24) + "_" + (Date.now() % 10000);
+    state.snap.mcp_states = state.snap.mcp_states || [];
+    state.snap.mcp_states.unshift({ id, name: it.name, transport: it.transport || "http", command_or_url: it.command_or_url, auth_type: it.transport === "http" ? "oauth_or_token" : "none", enabled: true, token: "", custom: true });
     renderAll();
     scheduleSync();
   };
