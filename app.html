@@ -367,7 +367,7 @@
           <div class="row-between">
             <div>
               <h3>Active Cloud Skills, Plugins &amp; OpenMontage</h3>
-              <p>JarvisOS v8.4.2 + .deb v1.2.26 ships <b>26,888+</b> offline MCPs + <b>1,000,000+</b> live discovery + <b>13,997+</b> Skills across <b>22</b> top GitHub repos (<code>OpenMontage</code>, <code>monetag-tg-sdk</code>, <code>awesome-openclaw-skills</code>, <code>ECC</code>, <code>claude-plugins-official</code>).</p>
+              <p>JarvisOS v8.4.3 + .deb v1.2.27 ships <b>26,891+</b> offline MCPs + <b>1,000,000+</b> live discovery + Mutual JARVIS AI Link + Kaggle/Colab Bridges + <b>13,997+</b> Skills across <b>22</b> top GitHub repos (<code>OpenMontage</code>, <code>monetag-tg-sdk</code>, <code>awesome-openclaw-skills</code>, <code>ECC</code>, <code>claude-plugins-official</code>).</p>
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
@@ -408,6 +408,7 @@
               <option value="fal">fal.ai Key</option>
               <option value="luma">Luma Video API</option>
               <option value="elevenlabs">ElevenLabs API</option>
+              <option value="kaggle">Kaggle Token (KGAT_...)</option>
               <option value="monetag">Monetag Publisher API Token</option>
             </select>
             <input class="field" id="keySecretVal" type="password" placeholder="Paste API key / token..." />
@@ -442,6 +443,9 @@
   const LOCAL_CACHE_KEY = "jarvisos_cloud_session_v1";
 
     const CURATED_MCPS = [
+    { id: "jarvis_ai", name: "JARVIS AI Companion MCP (Mutual 1-Tap Link)", command_or_url: "mcp://com.example.jarvis.auth.provider", auth_type: "none", pricing_tier: "free" },
+    { id: "kaggle", name: "Kaggle REST v1 MCP (Datasets, Notebooks & Models)", command_or_url: "kaggle://api/v1", auth_type: "oauth_or_token", pricing_tier: "free" },
+    { id: "colab", name: "Google Colab GPU Bridge MCP (T4 / L4 1-Cell Tunnel)", command_or_url: "colab://tunnel", auth_type: "oauth_or_token", pricing_tier: "free" },
     { id: "pixverse", name: "PixVerse V7 Video MCP (OAuth · Daily Free)", command_or_url: "https://mcp.pixverse.ai/mcp", auth_type: "mcp_oauth", pricing_tier: "daily_free" },
     { id: "pollinations_hosted", name: "Pollinations Hosted AI MCP (Daily Free Pollen)", command_or_url: "https://gen.pollinations.ai/mcp/pollinations", auth_type: "mcp_oauth", pricing_tier: "daily_free" },
     { id: "pollinations_ffmpeg", name: "Pollinations Cloud FFmpeg MCP (Daily Free Pollen)", command_or_url: "https://gen.pollinations.ai/mcp/ffmpeg", auth_type: "mcp_oauth", pricing_tier: "daily_free" },
@@ -1018,7 +1022,8 @@
       ["gemini", /\bAIza[A-Za-z0-9_-]{30,}\b/g, "Google Gemini"],
       ["openrouter", /\bsk-or-v1-[A-Za-z0-9]{20,}\b/g, "OpenRouter"],
       ["github", /\b(?:ghp_[A-Za-z0-9]{24,}|github_pat_[A-Za-z0-9_]{24,})\b/g, "GitHub PAT"],
-      ["vercel", /\bvcp_[A-Za-z0-9]{20,}\b/g, "Vercel"]
+      ["vercel", /\bvcp_[A-Za-z0-9]{20,}\b/g, "Vercel"],
+      ["kaggle", /\bKGAT_[A-Za-z0-9_-]{20,}\b/g, "Kaggle API"]
     ];
     const saved = [];
     for (const [pid, rx, label] of rules) {
