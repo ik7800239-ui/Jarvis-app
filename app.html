@@ -826,12 +826,21 @@
   }
 
   function formatMsgHtml(txt) {
-    let s = esc(txt);
-    s = s.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, _lang, code) => "<pre><code>" + code + "</code></pre>");
-    s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
-    s = s.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
-    s = s.replace(/\n/g, "<br/>");
-    return s;
+  let s = esc(txt);
+  const inlineVideos = [];
+  s = s.replace(/(https?:\/\/[^\s<"']+\.(?:mp4|webm|mov|m4v)(?:\?[^\s<"']*)?)/gi, (u) => {
+    const clean = u.replace(/[.,;:!?)]+$/, "");
+    if (!inlineVideos.includes(clean)) inlineVideos.push(clean);
+    return u;
+  });
+  s = s.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, _lang, code) => "<pre><code>" + code + "</code></pre>");
+  s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  s = s.replace(/\n/g, "<br/>");
+  if (inlineVideos.length) {
+    s += inlineVideos.map(vu => `<div style="margin-top:8px"><video controls playsinline preload="metadata" style="width:100%;max-height:340px;border-radius:12px;background:#000" src="${vu}"></video></div>`).join("");
+  }
+  return s;
   }
 
   window.renderThreads = function() {
