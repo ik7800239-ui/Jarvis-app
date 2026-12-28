@@ -367,7 +367,7 @@
           <div class="row-between">
             <div>
               <h3>Active Cloud Skills, Plugins &amp; OpenMontage</h3>
-              <p>JarvisOS v8.4.5 + .deb v1.2.29 ships <b>Mozilla GeckoView 130 Headless + WebExtensions</b>, <b>26,891+</b> offline MCPs + <b>1,000,000+</b> live discovery, instant multi-key API rotation &amp; <b>37 Gemini / 378 OpenRouter</b> models, on-demand analyze/verify, &amp; <b>13,997+</b> Skills.</p>
+              <p>JarvisOS v8.4.6 + .deb v1.2.30 ships <b>Mozilla GeckoView 130 Brain+Eyes</b>, <b>Google Flow Multi-Account Switcher</b>, <b>Verify &amp; Keep Working Keys Only</b>, <b>26,891+</b> offline MCPs + <b>1,000,000+</b> live discovery, instant multi-key API rotation &amp; clean default chat models, on-demand analyze/verify, &amp; <b>13,997+</b> Skills.</p>
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
@@ -1052,42 +1052,48 @@
     const keys = state.snap.provider_keys || {};
     const messages = [{ role: "system", content: sys }, ...historyMsgs.slice(-14).map(m => ({ role: m.role, content: m.content }))];
 
-    // Try selected BYOK provider directly via browser fetch
-    if (choice === "gemini" && (keys.gemini || [])[0]) {
-      const gk = keys.gemini[0];
-      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(gk), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: sys }] },
-          contents: historyMsgs.slice(-12).map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }))
-        })
-      });
-      if (r.ok) {
-        const j = await r.json();
-        const txt = j?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (txt) return { content: txt, provider_id: "gemini", model_id: "gemini-2.5-flash" };
+    // Try selected BYOK provider directly via browser fetch (rotates across saved keys)
+    if (choice === "gemini" && (keys.gemini || []).length) {
+      for (const gk of keys.gemini) {
+        try {
+          const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key=" + encodeURIComponent(gk), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: sys }] },
+              contents: historyMsgs.slice(-12).map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }))
+            })
+          });
+          if (r.ok) {
+            const j = await r.json();
+            const txt = j?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (txt) return { content: txt, provider_id: "gemini", model_id: "gemini-flash-lite-latest" };
+          }
+        } catch (_) {}
       }
     }
 
     const oaiCompat = {
-      groq: { url: "https://api.groq.com/openai/v1/chat/completions", model: "llama-3.3-70b-versatile" },
-      openrouter: { url: "https://openrouter.ai/api/v1/chat/completions", model: "openrouter/auto" },
+      groq: { url: "https://api.groq.com/openai/v1/chat/completions", model: "openai/gpt-oss-20b" },
+      openrouter: { url: "https://openrouter.ai/api/v1/chat/completions", model: "openrouter/free" },
+      nvidia: { url: "https://integrate.api.nvidia.com/v1/chat/completions", model: "qwen/qwen4-35b-a3b" },
       openai: { url: "https://api.openai.com/v1/chat/completions", model: "gpt-4o-mini" }
     };
-    if (oaiCompat[choice] && (keys[choice] || [])[0]) {
-      try {
-        const r = await fetch(oaiCompat[choice].url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + keys[choice][0] },
-          body: JSON.stringify({ model: oaiCompat[choice].model, messages })
-        });
-        if (r.ok) {
-          const j = await r.json();
-          const txt = j?.choices?.[0]?.message?.content;
-          if (txt) return { content: txt, provider_id: choice, model_id: oaiCompat[choice].model };
-        }
-      } catch (_) {}
+    if (oaiCompat[choice] && (keys[choice] || []).length) {
+      for (const tok of keys[choice]) {
+        try {
+          const r = await fetch(oaiCompat[choice].url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": "Bearer " + tok },
+            body: JSON.stringify({ model: oaiCompat[choice].model, messages })
+          });
+          if (r.ok) {
+            const j = await r.json();
+            const txt = j?.choices?.[0]?.message?.content;
+            if (txt) return { content: txt, provider_id: choice, model_id: oaiCompat[choice].model };
+          }
+        } catch (_) {}
+      }
     }
 
     // Zero-Key Free Pollinations OpenAI fallback
